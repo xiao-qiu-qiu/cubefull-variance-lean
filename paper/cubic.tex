@@ -1,0 +1,1794 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Disc}{\mathcal D}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\clip}{\mathcal P}
+\newcommand{\radSum}{\mathcal W}
+\newcommand{\wt}{\omega}
+\newcommand{\fr}[1]{\lbrace #1\rbrace}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{The variance of cube-full numbers in short root intervals}
+\author{Research manuscript}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the count of cube-full numbers in $(t^3,(t+H)^3]$ with
+$t=Tu$ and a fixed real weight of bounded variation on a compact
+positive interval in $u$. After subtraction of two main terms the
+second moment is asymptotic, for a probability weight, to $V_3H^{3/4}$
+with $V_3>0$, throughout $H\to\infty$, $H\le T^{7/16-\varepsilon}$.
+With only the linear term removed, we determine the additional term
+when $H/T^{2/5}$ tends to a finite limit. The proof isolates the exact
+rounding variance on the root axis. For the remaining bases we use
+three logarithmic coordinates and finite moment estimates at integer
+frequencies. A discrete stationary phase formula and a spacing bound
+for four square roots give the required eighth moment. The argument
+uses no estimates for moments of the zeta function.
+\end{abstract}
+
+\section{The two centerings}\label{sec:results}
+
+A positive integer is \emph{cube-full} if every prime dividing it occurs
+with exponent at least three. We count $1$. Let $Q_3(x)$ count these
+integers up to and including $x$. The variable $H$ measures length in
+the cube root. In particular the quantity being sampled is
+\[
+ N_H(t)=Q_3((t+H)^3)-Q_3(t^3).
+\]
+Use $d,c$ for the fourth- and fifth-power bases, respectively.
+Arithmetic indices are positive integers unless indicated otherwise.
+With $\mu$ the M\"obius function, set
+\begin{align*}
+ q(d,c)&=\mu^2(d)\mu^2(c)\ind_{(d,c)=1},&
+ P_{dc}&=P(d,c)=d^{4/3}c^{5/3},\\
+ R_c&=\frac1{\zeta(2)}\prod_{p\mid c}\frac p{p+1},&
+ \wt_c&=\mu^2(c)R_c,\\
+ K_3&=\sum_{d,c}\frac{q(d,c)}{P_{dc}},&
+ A_3&=\sum_c\frac{\wt_c}{c^{5/4}},\\
+ C_4&=\zeta(3/4)A_3,&
+ V_3&=A_3\int_0^\infty F(x^{-4/3})\,dx ,
+\end{align*}
+where $p$ runs over primes, $\fr{x}=x-\lfloor x\rfloor$,
+$F(x)=\fr{x}(1-\fr{x})$, and $\zeta(3/4)$ is the real value of the
+continued Riemann zeta function. All series displayed above converge
+absolutely. Write
+\[
+ E(t)=Q_3(t^3)-K_3t-C_4t^{3/4},\qquad
+ \Delta_HE(t)=E(t+H)-E(t).
+\]
+Fix $0<a<b$ and a real function $w$ of bounded variation on $[a,b]$.
+In both theorems $T,H$ are positive real parameters and the limits
+hold along every path on which both tend to infinity and the stated
+conditions hold. Integration is with respect to Lebesgue measure.
+
+\begin{theorem}\label{th:solution}
+We have $V_3>0$. Fix $\varepsilon>0$. If eventually
+$H\le T^{7/16-\varepsilon}$, then
+\begin{equation}\label{eq:solution}
+ \begin{aligned}
+ \frac1{H^{3/8}}\int_a^b w(u)\Delta_HE(Tu)\,du&\longrightarrow 0,\\
+ \frac1{H^{3/4}}\int_a^b w(u)\big(\Delta_HE(Tu)\big)^2\,du
+ &\longrightarrow V_3\int_a^b w(u)\,du .
+ \end{aligned}
+\end{equation}
+\end{theorem}
+
+\begin{theorem}\label{th:critical}
+If $H/T^{2/5}\to v$ for a fixed real $v\ge0$, then
+\begin{equation}\label{eq:critical}
+ \begin{aligned}
+ &\frac1{H^{3/4}}\int_a^b w(u)\big(N_H(Tu)-K_3H\big)^2\,du\\
+ &\hspace{12mm}\longrightarrow V_3\int_a^b w(u)\,du
+ +\frac9{16}C_4^2v^{5/4}\int_a^b w(u)u^{-1/2}\,du .
+ \end{aligned}
+\end{equation}
+\end{theorem}
+
+For a probability density the square of the mean in
+\eqref{eq:solution} is $o(H^{3/4})$ before normalization. Thus the same
+main term gives the variance of $\Delta_HE$. For signed weights the
+limits also cover $\int w=0$. Equation~\eqref{eq:critical} concerns
+the mean square about the prescribed center $K_3 H$, so it includes
+the squared bias for a probability weight. The deterministic
+increment of the secondary term has size $HT^{-1/4}$. Equating this
+with $H^{3/8}$ gives the exponent $2/5$.
+
+Shiu~\cite{Shiu} and Liu~\cite{Liu} studied asymptotic counts of
+cube-full numbers in intervals. A related variance problem for a
+translation in the square root was posed by Chan~\cite[Conjecture~1]{ChanI}
+for squarefull numbers and studied further in~\cite[Theorems~2 and~3]{ChanII}.
+In the cubic problem the exponent of a prime modulo three can select
+either of two bases. On the root axis this ensures that the positive
+Fourier frequencies for distinct admissible pairs are disjoint. For
+large bases we exploit the two bases separately, keeping the integer
+multiplier as a third variable.
+
+\subsection*{A local estimate and the order of the proof}
+
+Write $e(x)=\exp(2\pi\ii x)$ and put
+\[
+ J=T/H,\qquad S=H^{3/4},\qquad
+ \Disc(H)=\sum_{d,c} q(d,c)F(H/P_{dc}).
+\]
+The estimates on a single interval use
+\begin{equation}\label{eq:short}
+ 1\le H\le T,\qquad H^9\le J^7,\qquad J\ \text{sufficiently large}.
+\end{equation}
+In particular $S\le J^{7/12}$ and $T\le J^{16/9}$. We use $X^{o(1)}$
+in upper bounds for a quantity $\ll_\eta X^\eta$ for each fixed
+$\eta>0$. Constants may depend on the fixed interval parameters.
+
+\begin{proposition}\label{prop:local}
+Under \eqref{eq:short}, uniformly for $T\le Y\le\sqrt2\,T$, we have
+\begin{equation}\label{eq:local}
+ \begin{aligned}
+ \frac1{T\sqrt S}\int_T^Y \Delta_HE(t)\,dt&\ll J^{-1/400000},\\
+ \frac1{TS}\int_T^Y \big(\Delta_HE(t)\big)^2\,dt
+ &=\frac{Y-T}{T}\frac{\Disc(H)}S+O(J^{-1/400000}).
+ \end{aligned}
+\end{equation}
+\end{proposition}
+
+Keeping the full diagonal $\Disc(H)$ allows the saving here to depend
+on $J$ alone. We evaluate $\Disc(H)/S$ separately as $H\to\infty$.
+Sections~\ref{sec:arith}--\ref{sec:small} extract the diagonal and
+bound all cross terms among the bases contributing to it.
+Sections~\ref{sec:large} and~\ref{sec:mix} reduce the remaining energy
+to estimates (F) and (G) for a single logarithmic sum. The proof of
+those estimates occupies Sections~\ref{sec:tools}--\ref{sec:radical}.
+The last section assembles the estimates on intervals and passes to
+the two weighted limits.
+
+\section{Arithmetic decomposition and the full diagonal}\label{sec:arith}
+
+\subsection{Two exact subtractions}
+
+Each cube-full number has a unique representation
+\[
+                 \ell^3d^4c^5,\qquad q(d,c)=1.
+\]
+Indeed, a nonzero prime exponent is at least three. Subtract $0,4,5$
+according as the residue is $0,1,2$ modulo three. The remainder is a
+nonnegative multiple of three. The subtractions put that prime in
+neither base, in $d$, or in $c$, respectively. There is no restriction
+on common factors of $\ell$ with the bases.
+
+Let $f(x)=\lfloor x\rfloor-x$ and
+$\delta_H(P,t)=f((t+H)/P)-f(t/P)$. Counting $\ell$ gives
+\begin{equation}\label{eq:count}
+       N_H(t)-K_3H=\sum_{d,c}q(d,c)\delta_H(P_{dc},t).
+\end{equation}
+For $P>t+H$ the summand before weighting is $-H/P$, which justifies
+the infinite subtraction. For the next subtraction one has
+\begin{equation}\label{eq:density}
+ \int_0^\infty f\big(t/P(x,c)\big)\,dx
+   =\frac{t^{3/4}}{c^{5/4}}\,\zeta(3/4).
+\end{equation}
+Put $s=3/4$ and substitute $y=t/P(x,c)$. The remaining
+factor is $s\int_0^\infty f(y)y^{-s-1}\,dy$. The part below one is
+$s/(s-1)$. On $[1,\infty)$ the integral is absolutely convergent for
+$\Re s>0$. Adding $s/(s-1)$ to this last part (including the factor
+$s$) continues $\zeta(s)$, since for $\Re s>1$ the result is
+$s\int_1^\infty\lfloor y\rfloor y^{-s-1}\,dy=\sum_{n\ge1} n^{-s}$.
+The bound $|f(y)|\le\min(1,y)$ for $y\ge0$ also proves absolute
+integrability in \eqref{eq:density}. Subtracting the weighted difference
+of \eqref{eq:density} from \eqref{eq:count} gives
+\begin{equation}\label{eq:centered}
+ \Delta_HE(t)=\sum_c\left\{\sum_d q(d,c)\delta_H(P_{dc},t)
+       -\wt_c\int_0^\infty\delta_H(P(x,c),t)\,dx\right\}.
+\end{equation}
+The integral of the absolute value of either profile is a constant
+times $t^{3/4}c^{-5/4}$ or $(t+H)^{3/4}c^{-5/4}$, so this step is
+valid term by term in $c$.
+\subsection{A common divisor expansion for both terms}
+
+Define $g(h,k)$ multiplicatively in the two indices by the local
+polynomial
+\begin{equation}\label{eq:poly}
+ (1+X+Y)(1-X)(1-Y)
+     =1-X^2-XY-Y^2+X^2Y+XY^2.
+\end{equation}
+Thus the factor at $p$ is the coefficient of $X^{v_p(h)}Y^{v_p(k)}$.
+For every $\sigma>1/2$ we have
+\begin{equation}\label{eq:gabs}
+ \sum_{h,k}\frac{|g(h,k)|}{(hk)^\sigma}
+   =\prod_p(1+3p^{-2\sigma}+2p^{-3\sigma})<\infty.
+\end{equation}
+This follows first for finitely many primes, then by monotone
+convergence. Write $\Phi_p(X,Y)$ for the polynomial in \eqref{eq:poly}.
+For the first identity below divide $\Phi_p$ by $(1-X)(1-Y)$.
+For the second take the coefficient of $Y^{v_p(c)}$ in
+$\Phi_p(1/p,Y)/(1-Y)$. Multiplication over the primes gives
+\begin{equation}\label{eq:sieve}
+ q(d,c)=\sum_{k\mid c}\sum_{h\mid d}g(h,k),\qquad
+ \wt_c=\sum_{k\mid c}\sum_{h\ge1}\frac{g(h,k)}h.
+\end{equation}
+For the second formula the local sums for $v_p(c)=0,1,\ge2$ are
+$1-p^{-2},1-p^{-1},0$. Their product is precisely $\wt_c$.
+Absolute convergence for fixed $c$ follows from \eqref{eq:gabs} with
+$\sigma=1$. In particular, for
+\[
+ m(L)=\min(L,\sqrt L)\quad(L>0),
+\]
+we obtain, whenever $0<\eta\le1/2$,
+\begin{equation}\label{eq:gmass}
+ \sum_{h,k}|g(h,k)|m(B/h)m(D/k)\ll_\eta (BD)^{1/2+\eta},
+\end{equation}
+since $m(L)\le L^{1/2+\eta}$ also when $L<1$. The small lengths
+matter because the continuous subtraction retains every $h$.
+
+\subsection{Limit of the diagonal}\label{sec:diag}
+
+Put $K(x)=F(x^{-4/3})$ and $K_0(x)=\min(1,x^{-4/3})$ for $x>0$.
+The function $K$ is continuous, including at inverse images of the
+integers, since $F$ has matching limits there. We have $0\le K\le K_0$.
+For any $s>0$ let
+\[
+ M(s)=\frac1s\sum_{d\ge1}K(d/s)
+     =\int_0^\infty K\left(\frac{\lceil sx\rceil}{s}\right)dx .
+\]
+The last integrand is bounded by $K_0(x)$, which is decreasing and
+integrable. Consequently $M(s)\ll1$ uniformly and
+$M(s)\to I:=\int_0^\infty K(x)\,dx$ as $s\to\infty$.
+
+For fixed $c$ set $a_h(c)=\sum_{k\mid c}g(h,k)$. Inserting
+\eqref{eq:sieve} and summing first on multiples of $h$ gives
+\[
+ \frac1s\sum_{d\ge1}q(d,c)K(d/s)
+      =\sum_h\frac{a_h(c)}h M(s/h)
+      \ \longrightarrow\ \wt_c I .
+\]
+The majorant $\sup M\sum_h |a_h(c)|/h$ is finite. To sum on $c$ we
+use the stronger uniform bound $M(s)$ on the left, by $0\le q\le1$.
+Taking $s=S c^{-5/4}$ turns $K(d/s)$ into $F(H/P_{dc})$ and yields
+\begin{equation}\label{eq:diag}
+ \sum_d q(d,c)F(H/P_{dc})\ll S c^{-5/4},\qquad
+ \frac{\Disc(H)}S\longrightarrow A_3 I=V_3\quad(H\to\infty).
+\end{equation}
+Since $\wt_1>0$ and $0<x^{-4/3}<1$ for $x>1$, both factors of $V_3$
+are positive. The term $d=c=1$ gives $K_3>0$. At $t=c=1$ in
+\eqref{eq:density}, the integrand is nonpositive everywhere and
+strictly negative for $x>1$. Hence $\zeta(3/4)<0$ and $C_4<0$.
+
+\section{Truncation and the partition into boxes}\label{sec:grid}
+
+We work on $T\le t\le\sqrt2\,T$ under \eqref{eq:short}. For real
+functions define
+\[
+ \calE_T(Z)=\frac1{T^2}\int_T^{\sqrt2 T}2t|Z(t)|^2\,dt,\qquad
+ \|Z\|_T=\calE_T(Z)^{1/2}.
+\]
+This energy is comparable to the integral of $|Z|^2$ on the same
+interval divided by $T$. We use the latter normalization on prefixes
+$(T,Y]$.
+
+\subsection{Dilation at the lower endpoint}
+
+For fixed $c$, put $g_t(x)=f(t/P(x,c))$ and $\rho=(1+H/t)^{3/4}$.
+Then $g_{t+H}(\rho x)=g_t(x)$ and $\rho-1\le H/t$. If
+$|g_t(x)|\le M x^\beta$ with $-1<\beta\le0$, then
+\begin{equation}\label{eq:dilate}
+ \left|\int_0^L\delta_H(P(x,c),t)\,dx\right|
+ \le\left(1+\frac1{1+\beta}\right)\frac Ht M L^{1+\beta}.
+\end{equation}
+Indeed the integral equals $(\rho-1)\int_0^{L/\rho}g_t
+-\int_{L/\rho}^L g_t$. In the second integral the length is
+$(\rho-1)L/\rho$ and the majorant takes its largest value at $L/\rho$.
+With $M=1,\beta=0$, subtraction of two prefixes bounds the integral
+over $(B,2B]$ by $O(HB/t)$. At $L=1/2$ use
+$\min(1,y)\le y^{5/8}$ to take
+$\beta=-5/6$, $M=t^{5/8}c^{-25/24}$. This gives the summable estimate
+\[
+ \left|\int_0^{1/2}\delta_H(P(x,c),t)\,dx\right|
+        \ll H T^{-3/8} c^{-25/24}.
+\]
+
+Choose $n$ minimal with $N=2^n\ge T^{12}$. In \eqref{eq:centered}
+restrict both integers to $[1,N]$ and restrict the integral to
+$(1/2,N]$. For $x\ge1/2,\ c\ge1$ with $x>N$ or $c>N$ we have
+$P(x,c)>t+H$. Thus
+\[
+ |\delta_H(P(x,c),t)|=\frac{H}{x^{4/3}c^{5/3}}
+         \ll H T^{-1/3}x^{-7/6}c^{-3/2},
+\]
+by extracting $(xc)^{-1/6}$. This estimate covers both the discrete
+and the continuous tails. The total pointwise error is $O(HT^{-1/3})$.
+Its square is admissible, since
+\begin{equation}\label{eq:cutcost}
+ (HT^{-1/3})^2/S=H^{5/4}T^{-2/3}
+       \le J^{-2/3+(7/9)(7/12)}=J^{-23/108}.
+\end{equation}
+
+\subsection{The core and its complement}
+
+Use the $(n+1)^2$ boxes
+\[
+ B=2^i/2,\quad D=2^j/2,\quad 0\le i,j\le n,\qquad
+       B<d\le 2B,\quad D<c\le2D.
+\]
+Write $\calB(B,D)$ for the pairs in this box satisfying $q(d,c)=1$.
+For a finite set $\calI$ of such pairs put
+\begin{align*}
+ Z_{\calI}(t)&=\sum_{(d,c)\in\calI}\delta_H(P_{dc},t),\\
+ L_{B,D}(t)&=\sum_{D<c\le2D}\wt_c\int_B^{2B}\delta_H(P(x,c),t)\,dx,\\
+ Z_{B,D}^*(t)&= Z_{\calB(B,D)}(t)-L_{B,D}(t).
+\end{align*}
+The partition is disjoint, including at powers of two. We have shown
+\begin{equation}\label{eq:grid}
+       \Delta_HE(t)=\sum_{B,D} Z_{B,D}^*(t)+O(HT^{-1/3}).
+\end{equation}
+Call the box \emph{small} when
+\begin{equation}\label{eq:small}
+             BD^2\le S J^{1/105}.
+\end{equation}
+The \emph{core} $\calC$ is the union of the sets $\calB(B,D)$ of
+small boxes with $D\le J^{1/50}$. There is no lower cutoff on $B$
+in the core. On a small box, $D\ge1/2$ and the margin
+$4J^{1/105}\le J^{1/100}$ for large $J$ give
+\begin{equation}\label{eq:smallsize}
+ \max(B,BD^2)\le S J^{1/100},\qquad
+ P_{dc}\le8P(B,D)\le P_*:=8H J^{1/75}.
+\end{equation}
+Here $P(B,D)=B^{1/2}(BD^2)^{5/6}$. In particular
+$BD\le S J^{1/100}$, and \eqref{eq:dilate} implies
+\begin{equation}\label{eq:localsmall}
+ |L_{B,D}(t)|\ll BD/J,\qquad
+ \calE_T(L_{B,D})\ll S J^{-1/100000}.
+\end{equation}
+For a small box outside the core, $BD\le SJ^{-1/100}$ by division by
+$D>J^{1/50}$. This saves a power in the count of admissible pairs.
+
+\begin{lemma}\label{lem:coretail}
+The core diagonal satisfies
+\begin{equation}\label{eq:coretail}
+  0\le\Disc(H)-\sum_{(d,c)\in\calC}F(H/P_{dc})\ll S J^{-1/10000}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Every admissible pair in the rectangle
+$d\le S J^{1/250}$, $c\le J^{1/500}$ lies in the grid and belongs to
+the core. Indeed $1/250+2/500<1/105$. For $c>J^{1/500}$ the row
+bound \eqref{eq:diag} gives $O(SJ^{-1/2000})$ after summation.
+For $d>SJ^{1/250}$ use $F(H/P_{dc})\le H/P_{dc}$ and sum first in
+$d$. This costs at most a constant times
+$H(SJ^{1/250})^{-1/3}\sum_c c^{-5/3}\ll SJ^{-1/750}$.
+Both bounds include the infinite tail outside the grid.
+\end{proof}
+
+\section{Fourier pairs on the root axis}\label{sec:small}
+
+We treat the entire core in one sum. The argument also applies to a
+single small box outside it. More precisely, consider a set $\calI$ of
+admissible pairs with $P_{dc}\le P_*$ and $d\le X,\ c\le Y_0$, where
+$X,Y_0\ge1$. We use either of the following bounds,
+\begin{equation}\label{eq:frames}
+ \begin{array}{lll}
+  \mathrm{I}: &X=2S J^{1/100},& Y_0=2J^{1/50},\\
+  \mathrm{II}:& XY_0\le4S J^{-1/100}.&
+ \end{array}
+\end{equation}
+Throughout this section $T\le Y\le\sqrt2\,T$.
+
+\subsection{Packing logarithms of ratios}
+
+Let $X_1,X_2\ge1$. For positive integers $i\le X_1,\ j\le X_2$
+put $\ell(i,j)=\log(i/j)$
+and $g_{ij}=\gcd(i,j)$. If $\ell(i,j)<\ell(i',j')$, then
+\[
+ X_1X_2\big(\ell(i',j')-\ell(i,j)\big)
+       \ge i'j-ij'\ge g_{ij}g_{i'j'}.
+\]
+The first inequality uses $\log(y/x)\ge(y-x)/y$ for $y\ge x>0$,
+and the second uses divisibility. If $\gamma\ge0$, $\alpha\ge1$ and
+$z\le\alpha\ell(i,j)\le z+2\gamma$, the positive integer
+\[
+         \left\lfloor X_1X_2(\alpha\ell(i,j)-z)\right\rfloor+g_{ij}
+\]
+increases strictly between different ratios. For equal ratios the gcd
+determines the pair uniquely. For every $G_0\ge0$, the restriction
+$g_{ij}\le G_0$ thus leaves at most $G_0+2\gamma X_1X_2$ pairs.
+
+Now take a second rectangle with upper bounds $X_3,X_4$, all four
+bounds being at least one. Write $A_0=\sqrt{X_1X_2}$ and
+$B_0=\sqrt{X_3X_4}$. For $\alpha,\beta\ge1$ the number of ordered
+pairs of points, one in each rectangle, satisfying
+$|\alpha\ell(i,j)-\beta\ell(k,l)-z|\le\gamma$ is at most
+\begin{equation}\label{eq:tworatios}
+   A_0B_0(2+\log X_1+\log X_3)+4\gamma A_0^2B_0^2 .
+\end{equation}
+Indeed for $g_{kl}/B_0\le g_{ij}/A_0$ fix $(i,j)$ and use the
+one-ratio bound with $G_0=g_{ij}B_0/A_0$. The sum of $g_{ij}$ is at
+most $X_1X_2\sum_{g\le X_1}1/g$, by counting multiples of $g$.
+Reversing the roles covers the other ordering. In particular the
+volume term in \eqref{eq:tworatios} carries no logarithmic factor.
+
+\subsection{Counting all nonzero frequency gaps}
+
+Let $M_0=\lfloor J^8\rfloor$. For $i=(d,c)$ write $P_i=P_{dc}$.
+For positive harmonics $m,n$ put $\Delta=m/P_i-n/P_{i'}$.
+Equality $\Delta=0$ implies $i=i'$ and $m=n$. Indeed,
+\[
+                 m^3(d')^4(c')^5=n^3d^4c^5
+\]
+gives equality of the prime valuations modulo three on both sides.
+The two nonzero residues distinguish the two squarefree coprime bases,
+and cancellation gives the equality of the harmonics.
+
+For $1\le X_1,X_2\le M_0$ and $u\ge1$, let $\mathcal N$ count the
+tuples $m\le X_1$, $n\le X_2$, $i,i'\in\calI$ with
+$0<|\Delta|\le\delta=u/T$. We claim that
+\begin{equation}\label{eq:neartuple}
+          \frac{\mathcal N}{X_1 X_2}\ll u S J^{-1/100}\log(2J).
+\end{equation}
+Both frequencies are at least $1/P_*$. Taking logarithms therefore gives
+\begin{equation}\label{eq:logpair}
+ \left|4\log(d/d')-5\log(c'/c)-3\log(m/n)\right|
+             \le 3\delta P_*.
+\end{equation}
+In all cases the volume term after division by $X_1X_2$ is
+\[
+ \ll\delta P_* (XY_0)^2
+ \ll u S^2 J^{-1+1/75+6/100}\ll uS J^{-1/100},
+\]
+since $S\le J^{7/12}$. In case II, fix $m,n$ and apply
+\eqref{eq:tworatios} to $d/d'$ and $c'/c$. The other term is
+$\ll XY_0\log(2J)$ after division, as required.
+
+In case I first suppose $X_1X_2\ge J^{1/4}$. Fix $c,c'$ and apply
+\eqref{eq:tworatios} to $d/d'$ and $m/n$. The spacing contribution is
+\[
+ \ll \frac{Y_0^2 X}{\sqrt{X_1X_2}}\log(2J)
+       \ll S J^{5/100-1/8}\log(2J).
+\]
+If $X_1X_2<J^{1/4}$, both harmonics are bounded by $M=J^{1/4}$.
+For $g=(d,d')$ the nonzero integer below is divisible by $g^4$.
+Factoring the difference of cubes before estimating gives
+\begin{equation}\label{eq:det}
+ \begin{aligned}
+ g^4&\le |m^3 P_{i'}^3-n^3P_i^3|\\
+     &\le |mP_{i'}-nP_i|\,3M^2P_*^2
+      \le 3\delta M^2 P_*^4 .
+ \end{aligned}
+\end{equation}
+Fixing $m,n,c,c'$ in \eqref{eq:logpair}, use the one-ratio bound
+with $G_0=(3\delta M^2P_*^4)^{1/4}$. Besides the volume term this costs
+\[
+ Y_0^2G_0\ll u^{1/4} S J^{-1/8+1/75+1/25}
+            \ll u S J^{-1/100}.
+\]
+This proves \eqref{eq:neartuple} without any lower bound on $P_i$
+beyond positivity and the arithmetic constraints.
+
+We deduce
+\begin{equation}\label{eq:cross}
+ \sum_{m,n\le M_0}\frac1{mn}
+ \sum_{\substack{i,i'\in\calI\\ \Delta\ne0}}
+        \min\left(1,\frac1{T|\Delta|}\right)
+       \ll S J^{-1/200}.
+\end{equation}
+For each prefix rectangle of harmonics, first take $T|\Delta|\le1$,
+then $2^{l-1}<T|\Delta|\le2^l$. There are $O(\log(2J))$ ranges since
+$P_i\ge1$ and $TM_0\le J^{10}$. In each range the weight cancels the
+factor $u$ of \eqref{eq:neartuple} up to a constant. Partition each
+harmonic coordinate into dyadic pieces with upper bounds $X_1,X_2$,
+using the prefix bound and $1/(mn)\ll1/(X_1X_2)$ on each piece.
+The total loss is $O(\log^4(2J))$, absorbed by $J^{1/200}$.
+
+\subsection{The finite sine expansion}
+
+The sine coefficients of $f(x)+1/2$ on $[0,1]$ are $1/(\pi m)$
+by integration by parts. Its constant and cosine coefficients vanish.
+Orthogonality and Parseval give
+\[
+ \int_0^1\left|f(x)+\frac12-
+       \sum_{m=1}^{M_0}\frac{\sin(2\pi m x)}{\pi m}\right|^2dx
+            =\frac1{2\pi^2}\sum_{m>M_0}m^{-2}\ll M_0^{-1}.
+\]
+On the unit interval the increment $f(x+z)-f(x)$ equals
+$\ind_{\fr{x}\ge1-\fr{z}}-\fr{z}$. Its mean is zero and its square
+integrates to $F(z)$. Put $a_m(z)=2\sin(\pi mz)/(\pi m)$. Taking
+differences of the sine expansions in $L^2$ gives
+\begin{equation}\label{eq:amp}
+                  \frac12\sum_{m\ge1}a_m(z)^2=F(z).
+\end{equation}
+The interval in the variable $(t+s)/P_i$, $s=0,H$, can be covered
+by at most $T/P_i+2$ unit periods. Since $P_i\le P_*\ll T$, the
+normalized $L^2(dt/T)$ error in replacing $Z_{\calI}$ on $(T,Y]$ by
+\[
+ \sum_{m\le M_0}\sum_{i\in\calI}
+       a_m(H/P_i)\cos\big(2\pi(m/P_i)(t+H/2)\big)
+\]
+is $O(\#\calI\,J^{-4})$. As $|Z_{\calI}|\le\#\calI\ll SJ^{3/100}$,
+the change in its normalized second moment is
+$O((\#\calI)^2 J^{-4})$ by Cauchy--Schwarz.
+
+In a product of two cosines the mean of either nonconstant term is
+$\ll\min(1,(T|\nu|)^{-1})$ at frequency $\nu$. For $\Delta\ne0$ the
+sum frequency is at least $|\Delta|$, so \eqref{eq:cross} bounds both
+terms. At resonance the constant gives exactly half the squared
+amplitude. The other frequency $2m/P_i$ costs
+$O(\#\calI\,P_*/T)$ in total, since $|a_m|\ll 1/m$.
+Extending the diagonal to infinity in \eqref{eq:amp} costs
+$O(\#\calI/M_0)$. Finally the mean of each original increment is
+$O(P_i/T)$ by complete periods. Thus for either set in \eqref{eq:frames},
+\begin{equation}\label{eq:smallmoment}
+ \begin{aligned}
+ \frac1T\int_T^Y Z_{\calI}(t)\,dt&\ll\sqrt S J^{-1/800},\\
+ \frac1T\int_T^Y Z_{\calI}(t)^2\,dt
+    &=\frac{Y-T}T\sum_{i\in\calI}F(H/P_i)+O(SJ^{-1/800}).
+ \end{aligned}
+\end{equation}
+For example $\#\calI\,P_*/T\ll S J^{-1+3/100+1/75}$ and
+$S\le J^{7/12}$ suffice for both claims. Case II has diagonal at most
+$4S J^{-1/100}$. Consequently, using \eqref{eq:localsmall},
+\begin{equation}\label{eq:restsmall}
+ \calE_T\left(Z_{B,D}^*-\ind_{D\le J^{1/50}}Z_{\calB(B,D)}\right)
+                  \ll S J^{-1/100000}
+\end{equation}
+for each small box. The term retained across all the boxes is
+$Z_{\calC}$, to which case I applies directly.
+
+\section{Three coordinates for the large boxes}\label{sec:large}
+
+Write $P=P(B,D)$ and $A=T/P$. In this section and the next we prove
+the bound
+\begin{equation}\label{eq:bigbox}
+                 \calE_T(Z_{B,D}^*)\ll SJ^{-1/100000}
+\end{equation}
+when $BD^2>SJ^{1/105}$, using the one-coordinate moment estimates
+proved below.
+
+\subsection{Expansion into lattice discrepancies}
+
+For a bounded interval $I\subset(0,\infty)$ use the finite measures
+\[
+  \nu_I=\sum_{n\in I\cap\ZZ}\delta_n,\qquad
+  \mu_I=\nu_I-\ind_I\,dx,
+\]
+where $\delta_n$ denotes unit mass. For $h,k\ge1$ set
+\[
+ L=B/h,\quad Q=D/k,\quad I_B=(L,2L],\quad I_C=(Q,2Q],
+ \qquad I_A=(A/16,16A].
+\]
+The labels $B,C,A$ refer to the fourth-power base, fifth-power base
+and multiplier. The length parameter for $C$ before division by $k$
+is $D$. Define
+\[
+  Z_{hk}(t)=\int_{I_C}\int_{I_B}
+             \delta_H(P(hx,ky),t)\,d\mu_{I_B}(x)\,d\nu_{I_C}(y).
+\]
+Then
+\begin{equation}\label{eq:row}
+                      Z_{B,D}^*(t)=\sum_{h,k}g(h,k)Z_{hk}(t).
+\end{equation}
+Indeed the lattice part uses the first identity in \eqref{eq:sieve}.
+In the integral, $x\mapsto hx$ gives the factor $1/h$ in the second.
+Only $k\le2D$ contribute, the lattice sum on $h$ is finite, and
+$\sum_h|g(h,k)|/h<\infty$ justifies the integral part.
+
+If $P>16T$, the increment in this row equals $-H/P(hx,ky)$.
+For fixed $y$ its absolute value is decreasing in $x$ and at most
+$H/P$. The discrepancy of a monotone function on $(L,2L]$ is bounded
+by a constant times its absolute supremum. Indeed the counting
+discrepancy of any interval has absolute value at most one.
+Integrate over the level sets of the positive and negative parts.
+For $L<1/2$ the interval has no integer and its length gives an extra
+factor $L$. These bounds yield
+\[
+ |Z_{hk}(t)|\ll(H/P)m(L)Q,\qquad
+ |Z_{B,D}^*(t)|\ll_\eta (H/P)\sqrt D\,(BD)^{1/2+\eta},
+\]
+by $\nu_{I_C}(I_C)\le2Q$, $Q\ll\sqrt D\,m(Q)$ and
+\eqref{eq:gmass}. With $\eta=1/100$ one has
+$\sqrt D(BD)^{1/2+\eta}\ll P^{2/3}$ by comparing exponents and
+$B,D\ge1/2$. Hence \eqref{eq:cutcost} gives \eqref{eq:bigbox}.
+
+\subsection{A fixed circle for moving intervals}
+
+It remains to consider
+\begin{equation}\label{eq:large}
+         BD^2>S J^{1/105},\qquad P\le16T,\qquad A\ge1/16 .
+\end{equation}
+For $x\in I_B$, $y\in I_C$ we have $P<P(hx,ky)\le8P$. Thus the
+interval $(t/P(hx,ky),(t+H)/P(hx,ky)]$ lies in $I_A$. Counting
+integers there and subtracting its length gives
+\begin{equation}\label{eq:triple}
+ Z_{hk}(t)=\iiint\ind_{t<z(hx)^{4/3}(ky)^{5/3}\le t+H}\,
+             d\mu_{I_A}(z)\,d\mu_{I_B}(x)\,d\nu_{I_C}(y).
+\end{equation}
+Push the measures forward by $\log z$, $\tfrac43\log(hx)$ and
+$\tfrac53\log(ky)$, and let $\nu$ be their convolution on the real
+line. If $V(u)=\nu((-\infty,u])$, then
+$Z_{hk}(t)=V(\log(t+H))-V(\log t)$. For $s\ge0$ put
+$W_s(u)=V(u+s)-V(u)$.
+
+We first show
+\begin{equation}\label{eq:bridge}
+ \calE_T(Z_{hk})\ll
+     \sup_{0\le s\le2/J}\int_{\RR}|W_s(u)|^2\,du .
+\end{equation}
+Set $u=\log t$, $v=\log(t+H)$, $\tau=1/J$. We have
+$u\le v\le u+\tau$. Insert a point $y$ between $v$ and $v+\tau$.
+The square of the difference of $V$ at $u,v$ is at most twice the
+sum of the squared differences from $V(y)$. Average $y$ on this
+interval and enlarge the two ranges of displacement to $[0,2\tau]$.
+The bound becomes
+\[
+          \frac2{\tau}\int_0^{2\tau}
+                 \big(|W_s(u)|^2+|W_s(v)|^2\big)\,ds.
+\]
+For the first term change variables from $t$ to $u$, and for the
+second from $t$ to $v$. The measure $2t\,dt/T^2$ has bounded density
+in both variables. Integration gives \eqref{eq:bridge}.
+
+The support of $W_s$ is inside
+$[\log T-\log16-2,\log T+\log128]$ for these $s$.
+Use a period of length $256$ centered at $\log T$ and take Fourier
+coefficients there. More explicitly, for the transform
+$\widehat g(\alpha)=\int_{\RR}g(u)e(\alpha u)\,du$, Fubini gives
+\[
+ \widehat W_s(\alpha)
+       =\left(\int_{-s}^0e(\alpha u)\,du\right)\widehat\nu(\alpha).
+\]
+The convention on the endpoints is immaterial to this integral.
+At $\alpha=r/256$ the first factor is $\ll1/\max(J,|r|)$ by length
+and direct integration. All measures have finite variation, and
+$W_s$ is bounded and compactly supported. Parseval on the circle
+therefore yields
+\begin{equation}\label{eq:spectrum}
+ \calE_T(Z_{hk})\ll
+ \sum_{r\ge0}
+ \frac{|D_A(r)|^2 |D_B(r)|^2 |S_C(r)|^2}{\max(J,r)^2}.
+\end{equation}
+Here, with $\xi_A=1/256$, $\xi_B=(4/3)/256$ and $\xi_C=(5/3)/256$,
+we write
+\[
+ S_i(r)=\sum_{n\in I_i\cap\ZZ}e(\xi_i r\log n),\qquad
+ D_i(r)=S_i(r)-\int_{I_i}e(\xi_i r\log x)\,dx .
+\]
+Translations by $\tfrac43\log h$ and $\tfrac53\log k$ contribute only
+unit factors. The two signs of $r$ have equal modulus. The third
+factor in \eqref{eq:spectrum} is the full lattice sum because the
+density was subtracted on the fourth-power axis alone.
+
+\section{One-coordinate estimates and seven H\"older inequalities}\label{sec:mix}
+
+\subsection{Moments on an integer band}
+
+Let $U\ge1$ be an integer, $R\ge U$ a real number and
+$\calI_U=\{r\in\ZZ:U\le r<2U\}$. For $L>0$,
+$L/16\le a_0\le b_0\le16L$, $I=(a_0,b_0]$ and
+$\xi\in\{1/256,(4/3)/256,(5/3)/256\}$ put
+\begin{align*}
+ D_{\xi,I}(r)&=\sum_{n\in I\cap\ZZ}e(\xi r\log n)
+             -\int_I e(\xi r\log x)\,dx,\\
+ Z(r)&=\frac{|D_{\xi,I}(r)|^2}{m(L)^2},\qquad
+ \clip_R(x)=\min(Rx^2,x^6)\quad(x\ge0).
+\end{align*}
+\begin{proposition}\label{prop:FG}
+For every $\eta>0$, uniformly in these parameters,
+\begin{equation}\tag{F}\label{eq:F}
+ \begin{aligned}
+ \sum_{\calI_U} Z^2&\ll_\eta R^\eta U,\\
+ \sum_{\calI_U} Z^4&\ll_\eta R^\eta R^{1+6/11},\\
+ \sum_{\calI_U} Z^3&\ll_\eta R^\eta R \max(1,N^3/R)
+ \qquad (N\ge\max(1/2,L)).
+ \end{aligned}
+\end{equation}
+Moreover
+\begin{equation}\tag{G}\label{eq:G}
+                \sum_{\calI_U}\clip_R(Z)\ll_\eta R^\eta R N^2
+\end{equation}
+holds for $N\ge\max(1/2,L)$ and also for $N=R/L$ if $L\le R$.
+When $L\ge R$, we have $Z(r)\ll1$ on the band.
+\end{proposition}
+Since $Z$ is a squared modulus, the middle line of (F) is an eighth
+moment. Splitting at $Z=R^{1/4}$, (G) bounds the second moment on
+the upper part by $O_\eta(R^\eta N^2)$ and the sixth on the lower
+part by $O_\eta(R^{1+\eta}N^2)$. We use the minimum directly.
+
+\subsection{The available factor}
+
+On a positive dyadic band take $R=\max(J,U)$. The levels $Z_B,Z_C,Z_A$
+use $I_B,I_C,I_A$ with lengths $L,Q,A$, respectively. In the range
+\eqref{eq:large} define
+\begin{equation}\label{eq:gamma}
+ \Gamma=\frac{RS(BD^2)^{1/3}}{T}
+       =\frac RJ\left(\frac{BD^2}{S}\right)^{1/3},
+ \qquad \frac AR\Gamma=\frac S{BD}.
+\end{equation}
+It follows that
+\begin{equation}\label{eq:margin}
+ \Gamma\ge R^{1/315},\qquad
+ BD^2\le\Gamma^3 R^{7/12},\qquad (R/A)D\le\Gamma^4 .
+\end{equation}
+Indeed $\Gamma\ge (R/J)J^{1/315}\ge R^{1/315}$. For the second
+inequality use $S\le J^{7/12}$. For the last, $PD=(BD^2)^{4/3}$ and
+$\Gamma^4/((R/A)D)=(R/J)^3$. We shall also use
+\begin{equation}\label{eq:lastsize}
+                       D\ll R\Gamma^{71/72}.
+\end{equation}
+In fact $B\ge1/2$ gives $D\ll\Gamma^{3/2}R^{7/24}$, and
+$P\le16T$ gives $D\ll T^{3/5}\le R^{16/15}$. Take the geometric mean
+and use $\Gamma,R\ge1$.
+
+\subsection{Pointwise interpolation}
+
+We prove
+\begin{equation}\label{eq:mix}
+        \sum_{\calI_U} Z_B Z_C Z_A
+                   \ll_\eta R^{1+2\eta}\Gamma^{71/72}.
+\end{equation}
+If $A\ge R$, the last factor is bounded and Cauchy--Schwarz with
+the first line of (F) suffices. Suppose $A\le R$ and set
+$N_B=B$, $N_C=D$, $N_A=R/A$. Define
+\begin{align*}
+ \mathcal T_N(z)&=z^2+\frac{z^4}{R^{6/11}}+\frac{\clip_R(z)}{N^2},\\
+ W&=1+\sum_{i\in\{B,C,A\}}\mathcal T_{N_i}(Z_i)
+                       +\frac{Z_C^3}{\max(1,D^3/R)}.
+\end{align*}
+By $L\le B$, $Q\le D$ and (F), (G), this gives
+$\sum_{\calI_U}W\ll_\eta R^{1+\eta}$. The pointwise claim is
+\begin{equation}\label{eq:point}
+                       Z_B Z_C Z_A\le W\Gamma^{71/72}.
+\end{equation}
+If a factor vanishes this holds directly. Otherwise put
+$\lambda=\log\Gamma$, $\rho=\log R$, $x_i=\log N_i$,
+$u_i=\log Z_i$ and $w_0=\log W$. For each coordinate label the
+branch of $\clip_R$ by H when $RZ_i^2\le Z_i^6$, and by L otherwise.
+Each column name below gives an inequality $p u_i\le w_0+c$,
+where $c$ is the cost of the column.
+\[
+\begin{array}{c|c|c}
+ &p&c\\ \hline
+ i2&2&0\\
+ i4&4&6\rho/11\\
+ i*\ (\mathrm H)&2&2x_i-\rho\\
+ i*\ (\mathrm L)&6&2x_i\\
+ C3&3&\max(0,3x_C-\rho)
+\end{array}
+\]
+In the next table the first three letters refer to $B,C,A$ in this
+order. The final letter is $\mathrm{s}$ if $3x_C\le\rho$ and
+$\mathrm{g}$ if $3x_C\ge\rho$. A dash permits either choice.
+The ten integers in a row divided by $n$ give the H\"older weights.
+The last two columns specify the upper bound $a_1\lambda+a_2\rho/66$
+for the total cost \emph{before} division by $n$.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrrrrrrr@{}}
+\toprule
+ & $n$ & $B2$ & $C2$ & $A2$ & $B4$ & $C4$ & $A4$
+ & $B*$ & $C*$ & $A*$ & $C3$ & $a_1$ & $a_2$\\
+\midrule
+$\mathrm{HH}{-}{-}$ &20&1&0&0&3&2&5&3&6&0&0&18&$-3$\\
+$\mathrm{LH}{-}{-}$ &14&1&1&3&0&1&2&2&4&0&0&12&$-2$\\
+$\mathrm{HLH}{-}$ &144&67&0&10&0&0&24&5&24&14&0&142&$-5$\\
+$\mathrm{LLH}{-}$ &84&25&0&26&4&0&4&3&14&8&0&82&$-9$\\
+$\mathord{-}\mathrm{LLs}$ &18&9&0&3&0&0&0&0&2&2&2&16&0\\
+$\mathrm{HLLg}$ &66&29&0&14&0&0&2&4&10&5&2&64&$-16$\\
+$\mathrm{LLLg}$ &74&1&7&37&0&0&0&12&3&0&14&72&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+To verify the table, sum the ten entries to get $n$. For each axis
+separately their scalar product with the moment orders on that axis
+is also $n$, counting zero for columns on other axes. Thus adding
+the inequalities with these multiplicities gives $n\sum_i u_i$ on
+the left and $nw_0$ plus the cost on the right. This is the
+pointwise form of H\"older interpolation with a common majorant.
+Write $p,q_0,r_0$ for the star entries, $s$ for the $C3$ entry, and
+$m_4$ for the sum of the three fourth-power entries. Substitute
+\[
+          x_B\le3\lambda+7\rho/12-2x_C,\qquad
+          x_A\le4\lambda-x_C
+\]
+from \eqref{eq:margin}. The coefficient of $x_C$ is
+$-4p+2q_0-2r_0+3s\ind_{\mathrm g}=0$ in each row. The remaining
+coefficients are given by
+\begin{align*}
+ a_1&=6p+8r_0,\\
+ a_2&=36m_4+77p
+ -66\big(p\ind_{B=\mathrm H}+q_0\ind_{C=\mathrm H}
+          +r_0\ind_{A=\mathrm H}+s\ind_{\mathrm g}\big).
+\end{align*}
+For instance in row three the axis sums are $134+10$,
+$6\cdot24$, and $20+96+28$. Its cost is at most
+$142\lambda-5\rho/66$.
+The maximum $a_1/n$ is $142/144=71/72$, and $a_2\le0$ throughout.
+This proves \eqref{eq:point}, hence \eqref{eq:mix}.
+
+\subsection{Continuous component, zero frequency and summation}
+
+For $r\in\calI_U$, direct integration gives
+$|S_C(r)-D_C(r)|\ll Q/U$. Since $Q^2\le2D\,m(Q)^2$,
+\[
+ |S_C(r)|^2\ll m(Q)^2\big(Z_C(r)+D/U^2\big).
+\]
+Cauchy--Schwarz and the $U$ in the first line of (F) give
+$\sum_{\calI_U} Z_BZ_A\ll_\eta R^\eta U$. The extra term contributes
+$\ll_\eta R^\eta D/U\ll_\eta R^{1+\eta}\Gamma^{71/72}$ to the sum of
+normalized levels, by \eqref{eq:lastsize}. Put
+\[
+ \calM_{hk}=\frac S{BD}m(L)^2m(Q)^2.
+\]
+Using $m(A)^2\le A$ and \eqref{eq:gamma}, we find that the contribution
+of this band to \eqref{eq:spectrum} is bounded by
+\begin{equation}\label{eq:bandcost}
+ \frac{A\,m(L)^2m(Q)^2}R R^{2\eta}\Gamma^{71/72}
+   =\calM_{hk} R^{2\eta}\Gamma^{-1/72}
+   \ll \calM_{hk} R^{-1/30000},
+\end{equation}
+up to a constant, on choosing $\eta=1/200000$, because
+$1/(315\cdot72)-2\eta>1/30000$.
+
+At $r=0$ one has $|D_A(0)|\le1\ll\sqrt A$ and
+$|D_B(0)|\ll m(L)$ by the interval discrepancy bound, using length
+when $L<1/2$. Also $|S_C(0)|\le2Q$. Hence the zero term is
+$\ll A m(L)^2m(Q)^2 D/J^2$. Applying \eqref{eq:lastsize} and
+\eqref{eq:gamma} with $R=J$ gives the same bound as
+\eqref{eq:bandcost} with $R=J$.
+
+For $U=2^l$ we have
+$\max(J,U)^{-1/30000}\le J^{-1/60000}2^{-l/60000}$.
+Summation of \eqref{eq:spectrum} yields
+$\calE_T(Z_{hk})\ll\calM_{hk}J^{-1/60000}$.
+Take square roots, use the triangle inequality in \eqref{eq:row}
+and apply \eqref{eq:gmass}. We get
+\[
+       \calE_T(Z_{B,D}^*)\ll_\delta
+                  SJ^{-1/60000}(BD)^{2\delta}.
+\]
+One can apply the inequality first to finite sums and then use
+pointwise convergence and Fatou's lemma. Since $P/(BD)=(BD^2)^{1/3}
+\ge1/2$, $BD\le32T\le32J^2$. Taking $\delta=1/1000000$ proves
+\eqref{eq:bigbox}. We now prove Proposition~\ref{prop:FG}.
+
+\section{Finite logarithmic sums and their Gram matrices}\label{sec:tools}
+
+\subsection{Derivative tests and separated frequencies}
+
+We record the elementary bounds used below. If $g'$ is monotone
+on an interval and lies between $k+\delta$ and $k+1-\delta$,
+$k\in\ZZ$, $0<\delta\le1/2$, then
+\begin{equation}\label{eq:first}
+                         \left|\sum_n e(g(n))\right|\ll\delta^{-1}.
+\end{equation}
+The differences $d_n=g(n+1)-g(n)$ are monotone in the same range.
+Write $e(g(n))=(e(g(n))-e(g(n+1)))/(1-e(d_n))$, omitting the last
+point. The multiplier equals $\tfrac12+\tfrac{\ii}2\cot(\pi d_n)$,
+with supremum and variation $O(\delta^{-1})$. Summation by parts
+proves \eqref{eq:first}. If $g''$ has constant sign with
+$|g''|\asymp\lambda>0$ on an interval of length $O(L)$, $L\ge1$, then
+\begin{equation}\label{eq:second}
+               \left|\sum_n e(g(n))\right|\ll L\sqrt\lambda+\lambda^{-1/2}.
+\end{equation}
+For $\lambda\ge1/4$ count terms. Otherwise remove the portions on
+which $g'$ is within $\sqrt\lambda$ of an integer. There are
+$O(1+L\lambda)$ such intervals, each containing
+$O(1+\lambda^{-1/2})$ integers by the lower slope bound. On the
+complement apply \eqref{eq:first} to each component. Both estimates
+are uniform for subintervals. Thus a weight costs at most a factor
+given by its supremum plus total variation, by partial summation.
+For integrals we use the parallel bound
+$|\int e(g(x))\,dx|\ll d^{-1}$ if $g'$ is monotone and $|g'|\ge d>0$,
+by integration by parts with $1/(2\pi\ii g')$.
+
+Let $\nu_j$ be frequencies with mutual distance at least $\beta>0$
+modulo one. For any $V$ consecutive integers we have
+\begin{equation}\label{eq:sep}
+ \sum_r\left|\sum_{j=1}^N b_j e(r\nu_j)\right|^2
+       \ll\big(V+\beta^{-1}\log(2N)\big)\sum_j |b_j|^2
+       \qquad (N\ge1).
+\end{equation}
+Expand the square. The diagonal kernel is $V$ and each other entry
+is bounded by a constant times the reciprocal of the circular
+distance, by the finite geometric sum. In a fixed row the $l$th
+nearest other point is at distance $\gg l\beta$. Sum the row and
+use $2|b_jb_k|\le |b_j|^2+|b_k|^2$.
+
+\subsection{Products of at most three integers}
+
+For the next arguments let $0<c_0<C_0$, $\xi>0$ be fixed with
+$3\xi\log(C_0/c_0)\le1/4$. Use
+$c_0L\le a_0\le b_0\le C_0L$, $I=(a_0,b_0]$, $1\le L\le R$.
+For coefficients $|b_n|\le1$ independent of $r$, put
+\[
+   S_b(r)=\sum_{n\in I\cap\ZZ} b_ne(\xi r\log n),\qquad
+   Y_b(r)=|S_b(r)|^2/L .
+\]
+If $I\cap\ZZ$ is empty then $Y_b$ vanishes and
+\eqref{eq:dp}--\eqref{eq:clip} follow immediately. Assume it is nonempty.
+For $p=2,3$ the expansion of $S_b^p$ has frequencies $\xi\log j$,
+$(c_0L)^p<j\le(C_0L)^p$, with coefficients $b^{(p)}_j$ obtained
+by summing over ordered factorizations. Their absolute values are
+bounded by the $p$-fold divisor function $\tau_p(j)\ll_{\epsilon,p}
+j^\epsilon$ for every $\epsilon>0$. Indeed at a prime power $l^a$
+the number of distributions of the exponent among $p$ factors is
+$\binom{a+p-1}{p-1}\le p^a$. This is at most $l^{a\epsilon}$ for all
+large primes, and for each remaining prime the polynomial in $a$ is
+$\ll_{l,p,\epsilon} l^{a\epsilon}$. Multiplying proves the claim.
+In particular
+\[
+ \sum_j |b^{(p)}_j|^2\le\max_j \tau_p(j)\sum_j|b^{(p)}_j|
+                    \ll R^{o(1)} L^p .
+\]
+The frequencies lie in an interval of length at most $1/4$ and
+distinct ones differ by $\gg L^{-p}$. Applying \eqref{eq:sep} gives
+\begin{equation}\label{eq:dp}
+           \sum_{\calI_U} Y_b^p\ll R^{o(1)}(U+L^p),\qquad p=2,3.
+\end{equation}
+
+\subsection{The Gram matrix on short frequency intervals}
+
+There is a constant $K_1\ge1$, $K_1\ll R^{o(1)}$, such that for
+$t\ge1$, any subset $J_0$ of $\calI_U$ of diameter at most $t^4$
+and all nonnegative $w_r$,
+\begin{equation}\label{eq:gram}
+ \sum_{r\in J_0} Y_b(r)w_r
+ \le K_1\left(L\left(\sum_{J_0}w_r^2\right)^{1/2}
+                     +t\sum_{J_0}w_r\right).
+\end{equation}
+To prove this, expand $S_b(r)^2/L$ with coefficient vector
+$z_j=b_j^{(2)}/L$ on the \emph{whole} interval
+$\mathcal J=((c_0 L)^2,(C_0 L)^2]\cap\ZZ$, setting unused coefficients
+to zero. We have $\sum|z_j|^2\ll R^{o(1)}$. Choose a unit factor at
+each $r$ to turn $S_b(r)^2/L$ into $Y_b(r)$. By Cauchy--Schwarz in $j$
+and expansion of the remaining square, the square of the left side
+of \eqref{eq:gram} is bounded by
+\[
+ \left(\sum_{\mathcal J}|z_j|^2\right)
+ \sum_{r,s\in J_0}w_rw_s
+           \left|\sum_{j\in\mathcal J} e\big(\xi(r-s)\log j\big)\right|.
+\]
+The matrix in this last expression has a simple bound. Put
+$d=|r-s|$. For $d=0$ use the length. For
+$1\le d\le c_0^2 L^2/(2\xi)$ the derivative is of size $d/L^2$ and
+at most $1/2$ in modulus. By \eqref{eq:first} the entry is
+$\ll L^2/(1+d)$. Above this range the second derivative has size
+$d/L^4$ and \eqref{eq:second} gives
+$\ll\sqrt d+L^2/\sqrt d\ll t^2$. The first bound has row sum
+$\ll L^2\log(2R)$, so its quadratic form is
+$\ll L^2\log(2R)\sum w_r^2$. The other bound gives
+$\ll t^2(\sum w_r)^2$. Taking square roots proves \eqref{eq:gram}
+with the same $K_1$ for every $t$.
+
+\subsection{From an excess estimate to the minimum in (G)}
+
+Put $y_r=Y_b(r)/K_1$. For $1\le t\le R^{1/4}$ choose
+$w_r=(y_r-t)_+$ on $J_0$, where $x_+=\max(x,0)$. Subtracting
+$t\sum w_r$ in \eqref{eq:gram} after division by $K_1$ shows
+$\sum_{J_0}w_r^2\le L^2$, including the case of zero norm.
+Partition $\calI_U$ by the integer part of $r/t^4$. There are
+$O(R/t^4)$ pieces, whence
+\begin{equation}\label{eq:excess}
+                 \sum_{\calI_U}(y_r-t)_+^2\ll R L^2/t^4 .
+\end{equation}
+For $y\ge0$ the following scalar inequality retains the saving at
+the top of the range,
+\[
+ \clip_R(y)\ll 1+
+       \sum_{\substack{j\ge0\\2^{4j}\le R}}2^{4j}(y-2^j)_+^2.
+\]
+For $y\le2$ use the constant. Otherwise take $2^j$ the largest
+power of two at most $\min(R^{1/4},y/2)$. Then $y-2^j\ge y/2$ and
+$2^{4j}\gg\min(R,y^4)$. Since
+$\clip_R(K_1 y)\le K_1^6\clip_R(y)$, summing \eqref{eq:excess}
+over the dyadic levels gives
+\begin{equation}\label{eq:clip}
+                  \sum_{\calI_U}\clip_R(Y_b)\ll R^{o(1)}RL^2 .
+\end{equation}
+The loss consists of $K_1^6$ and one logarithm. The estimate applies
+in particular to every fixed additive twist $b_n=e(\theta n)$.
+
+\section{A finite stationary phase formula}\label{sec:stationary}
+
+We need the same transformation for a logarithm and for a difference
+of two logarithms. This section gives a proof that is uniform up to
+both endpoints. Here $a_0,b_0$ may have either sign. The lattice
+indices $n$ and Fourier modes $k$ range over all integers in the
+indicated intervals, including zero and negative integers.
+
+\subsection{Sampling with a finite kernel}
+
+For a real $C^1$ phase $f$ on $[a_0,b_0]$, let
+$X\ge\max(2,1+b_0-a_0,\sup |f'|)$ and $N=\lceil X^4\rceil$. Set
+\begin{align*}
+ K_N(x)&=\frac1N\left|\sum_{j=0}^{N-1}e(jx)\right|^2
+          =\sum_{|k|<N}(1-|k|/N)e(-kx),\\
+ I_k&=\int_{a_0}^{b_0} e(f(x)-kx)\,dx .
+\end{align*}
+Then
+\begin{equation}\label{eq:sample}
+       \sum_{a_0<n\le b_0}e(f(n))
+         =\sum_{|k|<N}(1-|k|/N)I_k+O(1).
+\end{equation}
+Indeed $K_N$ is nonnegative with integral one on any unit interval,
+and for $0<|x|\le1/2$ the geometric sum gives $K_N(x)\ll1/(Nx^2)$.
+Extend $f$ constantly beyond its endpoints, keeping the Lipschitz
+bound $X$. On each interval $[n-1/2,n+1/2]$, the integral of
+$e(f(x))K_N(x)$ differs from $e(f(n))$ by
+\[
+ \ll X N^{-1/2}+\int_{N^{-1/2}\le|x|\le1/2}\frac{dx}{Nx^2}
+           \ll (X+1)N^{-1/2}.
+\]
+There are at most $X$ cells. Replacing their union by $[a_0,b_0]$
+costs $O(1)$ by positivity and unit mass on the endpoint cells.
+Expansion of the finite kernel gives \eqref{eq:sample}.
+
+For later use, if $f$ is $C^2$, $f'$ is monotone and $|f'|\le1/2$,
+we have
+\begin{equation}\label{eq:low}
+        \sum_{a_0<n\le b_0}e(f(n))-\int_{a_0}^{b_0}e(f(x))\,dx\ll1.
+\end{equation}
+For $k\ne0$ integrate $I_k$ by parts. The integral left over is
+$O(k^{-2})$ since $\int |f''|\le1$. In the two boundary terms
+replace $(f'-k)^{-1}$ by $-1/k$, with error $O(k^{-2})$.
+The resulting endpoint sums, apart from unit factors, are values of
+\[
+     B_N(x)=\sum_{0<|k|<N}(1-|k|/N)\frac{e(-kx)}{-2\pi\ii k}.
+\]
+This function vanishes at integers by pairing signs and has derivative
+$K_N-1$. It is bounded by two, by integration from $\lfloor x\rfloor$.
+This proves \eqref{eq:low}.
+
+\subsection{The transformation and its endpoints}
+
+\begin{lemma}\label{lem:stationary}
+Let $L\ge1$, $b_0-a_0\ll L$, and suppose that $f$ is real and $C^2$
+on $[a_0,b_0]$, with
+\begin{equation}\label{eq:curved}
+ \lambda\le f''(x)\ll\lambda,\quad
+ |f''(x)-f''(y)|\ll\frac{\lambda}{L}|x-y|,\quad
+ \lambda>0,\quad\lambda L\gg1.
+\end{equation}
+Take $X$ as in \eqref{eq:sample}, enlarged so that $\lambda\le X$.
+For each integer $f'(a_0)<k\le f'(b_0)$ let $x_k$ be the unique
+solution of $f'(x_k)=k$. Then
+\begin{equation}\label{eq:stationary}
+ \begin{aligned}
+ \sum_{a_0<n\le b_0} e(f(n))
+  &=\sum_{f'(a_0)<k\le f'(b_0)}
+      \frac{e(f(x_k)-kx_k+1/8)}{\sqrt{f''(x_k)}}\\
+  &\quad+O\big((1+\lambda^{-1/2})\log(2X)\big).
+ \end{aligned}
+\end{equation}
+The formula holds on every subinterval with the same error bound.
+A monotone weight in $[0,1]$ can be inserted on both sides, evaluated
+at $n$ and $x_k$ respectively.
+\end{lemma}
+
+\begin{proof}
+Call the indices in the sum on the right active. Since $|k|\le X$
+for active indices, removing their weights in \eqref{eq:sample}
+costs $O(X^3/N)=O(1)$, by the length bound for $I_k$.
+For any $k$ the second derivative integral estimate
+$|I_k|\ll\lambda^{-1/2}$ follows by using length where
+$|f'-k|\le\sqrt\lambda$ and the first derivative integral bound
+elsewhere. If $k$ is inactive and has positive distance $d$ from
+the derivative interval, we also have $|I_k|\ll1/d$.
+There are at most a bounded number of integers within distance one
+of either endpoint on the outside. Summing the other estimates
+harmonically to $N$ bounds the inactive terms by
+$O(\lambda^{-1/2}+\log(2X))$, including a possible left endpoint.
+
+For an active $k$ split the integral at $x_k$. After removing
+$e(f(x_k)-kx_k)$, each side has the form $\int_0^b e(g(x))\,dx$,
+with $g(0)=g'(0)=0$, $g''(0)=c=f''(x_k)$ and the bounds
+\eqref{eq:curved}. On the left use $x_k-x$ as the original variable.
+Write $p=g'$, $s=\lambda^{-1/2}$. We prove the one-sided estimate
+\begin{equation}\label{eq:half}
+ \int_0^b e(g(x))\,dx=\frac{e(1/8)}{2\sqrt c}
+        +O\left(\frac{1+s}{1+p(b)}+\frac{\log(2X)}{\lambda L}\right).
+\end{equation}
+The quadratic integral used here is
+\begin{equation}\label{eq:fres}
+ \mathcal F_c(y):=\int_0^y e(cx^2/2)\,dx
+     =\frac{e(1/8)}{2\sqrt c}+O\big(1/(cy)\big)\qquad (y>0).
+\end{equation}
+For completeness let $z=\epsilon-\pi\ii c$, $\epsilon>0$.
+The square of the absolutely convergent Gaussian integral on the
+line is $\pi/z$, by polar coordinates in the plane. Continuity from
+positive real $z$ in the right half-plane chooses the principal
+square root. Integration by parts using
+$(\exp(-zx^2))'=-2zx\exp(-zx^2)$ bounds the tail from $y$ by
+$1/(|z|y)$. Letting $\epsilon$ decrease to zero on the finite
+interval and using evenness proves \eqref{eq:fres} with the indicated
+sign.
+
+For $b\le s$ the trivial estimate and $p(b)\ll\lambda s=1/s$
+give \eqref{eq:half}, even for $b=0$. For $b>s$ define
+\[
+      q(x)=\sqrt{2c\,g(x)},\qquad y(x)=q(x)/c .
+\]
+For $0<x\le b$ we have $p(x)\asymp q(x)\asymp\lambda x$ and
+\begin{align}
+ g(x)&=cx^2/2+O(\lambda x^3/L),\notag\\
+ p(x)&=cx+O(\lambda x^2/L),\quad
+ q(x)=cx+O(\lambda x^2/L).\label{eq:taylor}
+\end{align}
+The first two estimates follow by integrating the Lipschitz bound
+for $g''$ from zero. For the third, factor $q(x)^2-c^2x^2$.
+On $[0,s]$ compare first with $\mathcal F_c(s)$ and then with
+$\mathcal F_c(y(s))$. The total difference is
+$O(\lambda s^4/L+s^2/L)=O(1/(\lambda L))$ by
+$|e(v)-e(w)|\le 2\pi|v-w|$ and $|y(s)-s|\ll s^2/L$.
+
+On $[s,b]$, $y'=p/q$ and $cy^2/2=g$. Thus subtracting the quadratic
+integral with endpoints $y(s),y(b)$ leaves
+\begin{align*}
+ \int_s^b e(g(x))(1-p(x)/q(x))\,dx
+   &=\frac1{2\pi\ii}\int_s^b (e(g(x)))'\,w(x)\,dx,\\
+ w(x)&=\frac1{p(x)}-\frac1{q(x)}.
+\end{align*}
+By \eqref{eq:taylor}, $|w(x)|\ll1/(\lambda L)$. Differentiation gives
+$w'=-g''/p^2+cp/q^3$. Since $g''-c=O(\lambda x/L)$ and
+$p^3-q^3=O(\lambda^3x^4/L)$, one obtains
+$|w'(x)|\ll1/(\lambda Lx)$. Integrating by parts costs
+$O((1+\log(b/s))/(\lambda L))\ll\log(2X)/(\lambda L)$.
+Finally the tail in \eqref{eq:fres} at $y(b)$ is
+$O(1/q(b))=O((1+s)/(1+p(b)))$, since $b\ge s$. This proves
+\eqref{eq:half}.
+
+For the two sides at $x_k$ the values $p(b)$ in \eqref{eq:half}
+are $|f'(a_0)-k|$ and $|f'(b_0)-k|$. Summing their reciprocal
+bounds contributes $O((1+s)\log(2X))$. The number of active
+integers is $O(1+\lambda L)=O(\lambda L)$, so the bulk errors sum
+to $O(\log(2X))$. This proves \eqref{eq:stationary}. The same
+parameters work on subintervals. For increasing weights apply the
+estimate to terminal subintervals and integrate the level sets.
+For decreasing weights use initial subintervals. At a changed open
+or closed endpoint the two sums change by at most $1$ and
+$\lambda^{-1/2}$, respectively. This proves the weighted assertion.
+\end{proof}
+
+\section{Reduction to a short eighth moment}\label{sec:dual}
+
+Use the notation of Proposition~\ref{prop:FG}. For a fixed real
+$\theta$, a positive interval $I$ and a scale $L\ge1$ put
+\begin{equation}\label{eq:twist}
+ Y_{\theta,L,I}(r)=\frac1L\left|
+                  \sum_{n\in I\cap\ZZ}e(\xi r\log n+\theta n)
+                                \right|^2 .
+\end{equation}
+We will need the following estimate, with $\xi$ allowed to be any
+fixed positive number satisfying the stated condition.
+
+\begin{lemma}\label{lem:eighth}
+Fix $0<c_0<C_0$, $\xi>0$ with $3\xi\log(C_0/c_0)\le1/4$.
+For $1\le L\le\sqrt U$ and $c_0L\le a_0\le b_0\le C_0L$,
+$I=(a_0,b_0]$, uniformly in $\theta$,
+\begin{equation}\label{eq:eighth}
+                  \sum_{r\in\calI_U}Y_{\theta,L,I}(r)^4
+                              \ll U^{17/11+o(1)}.
+\end{equation}
+\end{lemma}
+
+We first show how this implies (F) and (G), then prove the lemma
+in Sections~\ref{sec:pulses} and~\ref{sec:radical}.
+
+\subsection{Uniform completion of moving weights}
+
+Let a sequence $a_j$, $0\le j<M$, have supremum and total variation
+bounded by $C$, including its jump across the end of the period.
+Its discrete Fourier expansion has coefficients
+\begin{equation}\label{eq:complete}
+ \alpha_d=\frac1M\sum_{j=0}^{M-1}a_je(-dj/M),\qquad
+ |\alpha_d|\ll \frac{C}{1+\min(d,M-d)}\quad(0\le d<M).
+\end{equation}
+For $d>0$ multiply by $1-e(-d/M)$ and sum the cyclic differences.
+The bound follows from $|1-e(x)|\ge4\,\mathrm{dist}(x,\ZZ)$.
+At zero use the supremum. Orthogonality gives
+$a_j=\sum_d\alpha_d e(dj/M)$. The right side of the bound in
+\eqref{eq:complete} is independent of the sequence and sums to
+$O(C\log(2M))$. Hence for a sequence depending on $r$ we can still
+use fixed twists and fixed nonnegative majorants of their weights.
+
+We detail the transfer because $\clip_R$ changes powers. Suppose
+\begin{equation}\label{eq:cover}
+ \sqrt{Z(r)}\le D_0+\sum_j w_j\sqrt{Y_j(r)},\qquad
+ w_j\ge0,\quad\sum_j w_j\le D_0,\quad D_0\ge1.
+\end{equation}
+Let $P_0(x)$ be any of $x^2,x^3,x^4,\clip_R(x)$. If
+$\sum_{\calI_U} P_0(Y_j)\le X_0$ for all $j$, with $X_0\ge U$, then
+\begin{equation}\label{eq:transfer}
+               \sum_{\calI_U}P_0(Z)\le (4D_0)^{12}X_0 .
+\end{equation}
+In fact $P_0(x^2)/x$ is increasing for $x>0$ and
+$P_0((Ax)^2)\le A^{12}P_0(x^2)$ for $A\ge1$. At a fixed $r$ put
+$x=\sqrt{Z(r)}/(4D_0)$. Regard the constant in \eqref{eq:cover} as
+a term of weight $D_0$ and value one among the values
+$y_j=\sqrt{Y_j(r)}$. Their total weight is at most $2D_0$.
+Those with $y_j<x$ contribute at most $2D_0x$. For $x>0$ the
+others contribute at least $2D_0x$, and multiplying by
+$P_0(x^2)/x$ gives
+$2D_0P_0(x^2)\le D_0+\sum_j w_j P_0(Y_j(r))$.
+The same inequality holds at zero. Sum it and rescale to obtain
+\eqref{eq:transfer}.
+
+\subsection{Exchange of the logarithmic length}
+
+We return to the three values of $\xi$ and the restriction
+$I\subset[L/16,16L]$ of Proposition~\ref{prop:FG}.
+
+If $L<1/16$ there are no lattice points in $I$ and the integral is
+$O(L)$. For $1/16\le L\le1$ the trivial bound gives $Z\ll1$ as well.
+If $L\ge U$ then
+$|(\xi r\log x)'|\le32\xi\le1/4$ on $I$, since $\xi\le1/128$.
+Thus \eqref{eq:low} gives $Z\ll1$. These cases satisfy all the
+assertions, including (G) for $N\ge1/2$.
+
+Suppose $1\le L\le U$. The integral in $D_{\xi,I}$ is $O(L/U)$
+by the antiderivative $x^{1+2\pi\ii\xi r}/(1+2\pi\ii\xi r)$.
+Thus \eqref{eq:cover} holds with one term $Y_{0,L,I}$ and $D_0\ll1$.
+This proves the third-power estimate in (F) by \eqref{eq:dp} and
+\eqref{eq:transfer}, even when $L>\sqrt U$.
+
+For the remaining estimates we use the shorter of $L$ and $U/L$.
+Put $v=\xi r$ and apply Lemma~\ref{lem:stationary} to
+$f(x)=-v\log|x|$ on $[-b_0,-a_0]$. This reflects and conjugates
+the original lattice sum, up to at most two endpoint terms.
+Here $f'=-v/x$, $f''=v/x^2\asymp U/L^2$, and
+$|f'''|\ll U/L^3$, so $\lambda L\gg1$ and $X$ may be taken
+$\ll 2U$. The saddles have $x_j=-v/j$, with
+\[
+ f(x_j)-jx_j+1/8=-v\log v+v+1/8+v\log j,\quad
+                f''(x_j)^{-1/2}=\sqrt v/j.
+\]
+Consequently, after taking absolute values and dividing by $\sqrt L$,
+\begin{equation}\label{eq:exchange}
+ \sqrt{Z(r)}\le
+ \left|\sum_{v/b_0<j\le v/a_0}
+          \frac{\sqrt v}{j\sqrt L}e(v\log j)\right|
+       +O\big((1/\sqrt L+\sqrt{L/U})\log(2U)\big).
+\end{equation}
+Set $K=U/L$ and $I'=(\xi K/16,32\xi K]$. The moving interval in
+\eqref{eq:exchange} lies in $I'$ and its upper endpoint is $<U$.
+On it $\sqrt{vK}/(j\sqrt L)$ is bounded and decreasing in $j$.
+On extending by zero it has bounded variation, uniformly in $r$.
+Use \eqref{eq:complete} with $M=U$ on the integers of $I'$.
+This gives \eqref{eq:cover} with $D_0\ll\log(2U)$ and fixed sums
+$Y_{d/U,K,I'}$. Both the original and dual enclosing intervals
+satisfy $3\xi\log(C_0/c_0)\le1/4$, since their ratios are $256$
+and $512$ and $\xi\le1/128$.
+
+For $L\le\sqrt U$ use the original cover, and for $L>\sqrt U$
+use the dual cover. The chosen scale $L_*=\min(L,U/L)$ satisfies
+\[
+           1\le L_*\le\sqrt U,\qquad L_*\le L,\qquad L_*\le R/L .
+\]
+Apply \eqref{eq:dp} with $p=2$, Lemma~\ref{lem:eighth}, and
+\eqref{eq:clip} to the fixed sums. By \eqref{eq:transfer} these give
+the second and fourth powers in (F) and both choices of $N$ in (G).
+Here $U+L_*^2\le2U$, $U^{17/11}\le R^{1+6/11}$, and the fixed powers
+of logarithms fit in $R^{o(1)}$. This completes the reduction.
+
+\section{Triangular smoothing and the transformed differences}\label{sec:pulses}
+
+\subsection{Local mass from overlapping intervals}
+
+Assume the hypotheses of Lemma~\ref{lem:eighth}. Abbreviate
+$Y_{\theta,L,I}(s)$ to $Y(s)$ and put
+\[
+ G=U^{3/11},\qquad d_0=(4G)^{-1},\qquad
+ \calI_U^+=\ZZ\cap[U/2,3U].
+\]
+For $h\ge1$ define
+\begin{align}
+ W_h(x)&=\big(1-4G\xi\log(1+h/x)\big)_+,\notag\\
+ \calR(r)&=\frac1L\sum_{1\le h\le b_0-a_0}e(\theta h)
+    \sum_{a_0<n\le b_0-h} W_h(n)e\big(\xi r\log(1+h/n)\big).
+       \label{eq:localerror}
+\end{align}
+Fix the set of shifts independently of $r$ by taking
+\[
+ \mathcal H=\{h\in\ZZ_{\ge1}:h\le b_0-a_0,\quad h\le C_0L/(4G\xi)\}.
+\]
+For every positive integer $h$ outside this set, $I_h=(a_0,b_0-h]$
+is empty or $W_h$ vanishes throughout it, since
+$\log(1+h/x)\ge h/(x+h)\ge h/(C_0L)$ for $x,x+h\in I$.
+For any finite set of integers $\mathcal A$ with $|s-r|\le G/2$
+for every $s\in\mathcal A$, we have
+\begin{equation}\label{eq:localmass}
+           \sum_{s\in\mathcal A}Y(s)\ll G(1+|\calR(r)|).
+\end{equation}
+To prove this let $\nu_n=\xi\log(n/(c_0L))$ and
+$z_n=e(\xi r\log n+\theta n)$ for $n\in I\cap\ZZ$.
+We have $0\le\nu_n\le1/12$ and $\nu_n+d_0\le1$. On the unit
+interval consider the finite sum of pulses
+\[
+        P_r(x)=\sum_{n\in I\cap\ZZ}z_n\ind_{(\nu_n,\nu_n+d_0]}(x).
+\]
+Its integral against $e((s-r)x)$ has modulus
+$\sqrt{LY(s)}\,|\int_0^{d_0}e((s-r)y)\,dy|$. The last factor is
+at least $d_0/2$ by taking real parts, since $|s-r|d_0\le1/8$.
+Bessel's inequality for these distinct integer frequencies gives
+\begin{align*}
+ \frac{d_0^2L}{4}\sum_{s\in\mathcal A}Y(s)
+ &\le \int_0^1|P_r(x)|^2dx\\
+ &=\sum_{n,m\in I\cap\ZZ}z_n\overline{z_m}
+                  (d_0-|\nu_n-\nu_m|)_+\\
+ &=d_0\,\#(I\cap\ZZ)+2d_0L\Re\calR(r).
+\end{align*}
+The second line is the length of each overlap. Taking $n=m+h$
+in its upper triangle gives exactly the third line. This proves
+\eqref{eq:localmass}.
+
+\subsection{Averaging with exact multiplicity}
+
+For every $r\in\calI_U^+$ let
+$\mathcal A_r=\{s\in\calI_U: s\le r\le s+\lfloor G/2\rfloor\}$.
+If the sum of $Y$ on $\mathcal A_r$ is at most $2C G$, with $C$
+the constant in \eqref{eq:localmass}, each $Y(s)$ there is at most
+$2CG$. Otherwise that sum is at most $2CG|\calR(r)|$.
+In both cases
+\[
+  \sum_{s\in\mathcal A_r}Y(s)^4
+        \ll G^2\sum_{s\in\mathcal A_r}Y(s)^2+G^4|\calR(r)|^4 ,
+\]
+using $\sum Y^4\le(\sum Y)^4$ in the second case. Each $s\in\calI_U$
+is counted exactly $1+\lfloor G/2\rfloor$ times, since $G\le U$.
+Sum on $r$, divide by this multiplicity and use
+\eqref{eq:dp} with $R=U$ and $L^2\le U$. We obtain
+\begin{equation}\label{eq:bootstrap}
+       \sum_{\calI_U}Y^4\ll U^{1+o(1)}G^2+
+                  G^3\sum_{r\in\calI_U^+}|\calR(r)|^4 .
+\end{equation}
+Since $UG^2=G^3 U^{8/11}=U^{17/11}$, it suffices to show
+\begin{equation}\label{eq:locfour}
+              \sum_{r\in\calI_U^+}|\calR(r)|^4\ll U^{8/11+o(1)} .
+\end{equation}
+The factor $G^3$ in \eqref{eq:bootstrap} uses all the samples at
+which a given local mass is observed.
+
+\subsection{Stationary phase in each shift}
+
+Fix $r\in\calI_U^+$ and write $t=\xi r$. For each $h\in\mathcal H$
+we apply the transformation on $I_h$ with its error term even if
+$I_h$ contains no integer. For $f_h(x)=t\log(1+h/x)$ we have
+\begin{equation}\label{eq:derivatives}
+ f_h'(x)=-\frac{th}{x(x+h)},\qquad
+ f_h''(x)=\frac{th(2x+h)}{x^2(x+h)^2}\asymp\frac{Uh}{L^3}.
+\end{equation}
+Differentiating once more gives $|f_h'''|\ll Uh/L^4$.
+We can take $\lambda\asymp Uh/L^3$ in \eqref{eq:curved}, because
+$\lambda L\gg Uh/L^2\ge1$ up to a fixed factor. The parameter $X$
+in the sampling lemma is $O(2U)$ with a suitable constant.
+The weight $W_h$ increases and takes values in $[0,1]$.
+Apply the weighted formula \eqref{eq:stationary} with mode $-k$,
+$k>0$. Write $x=x_{hk}(r)$ for the point
+\begin{equation}\label{eq:saddle}
+              k=\frac{th}{x(x+h)},\qquad
+              x=\sqrt{th/k+(h/2)^2}-h/2 .
+\end{equation}
+The condition on the derivative is
+\[
+ \frac{th}{(b_0-h)b_0}\le k<\frac{th}{a_0(a_0+h)}
+ \quad\Longleftrightarrow\quad a_0<x_{hk}(r)\le b_0-h .
+\]
+This includes points where the weight is zero. When $h=b_0-a_0$
+both sums are empty. At every selected point $k\asymp Uh/L^2$, and
+\begin{equation}\label{eq:cap}
+                  m=hk\ll Uh^2/L^2\ll U/G^2=U^{5/11}.
+\end{equation}
+Thus $\calR(r)$ equals the sum over these active pairs of
+\begin{equation}\label{eq:exactpair}
+  \frac{W_h(x)}{L\sqrt{f_h''(x)}}\,
+     e\big(\theta h+f_h(x)+kx+1/8\big),
+\end{equation}
+with a remainder $E_{\mathrm{st}}(r)$ satisfying
+\begin{equation}\label{eq:rowerr}
+ \begin{aligned}
+ |E_{\mathrm{st}}(r)|&\ll\frac{\log(2U)}L\sum_{1\le h\ll L/G}
+                   \left(1+\sqrt{\frac{L^3}{Uh}}\right)\\
+ &\ll\log(2U)\left(\frac1G+\frac{L}{\sqrt{UG}}\right)
+       \ll G^{-1/2}\log(2U).
+ \end{aligned}
+\end{equation}
+This bound uses $\sum_{h\le Z}h^{-1/2}\le2\sqrt Z$ and remains
+true when the shift set is empty.
+
+\subsection{The cubic correction and variation of the amplitudes}
+
+Put $z=\sqrt{m/(4t)}$ and $s_z=\sqrt{1+z^2}$. At the point
+\eqref{eq:saddle} one has
+$x=\sqrt{th/k}(s_z-z)$ and $x+h=\sqrt{th/k}(s_z+z)$.
+Since $(s_z-z)(s_z+z)=1$, we get
+\begin{align}
+ f_h(x)+kx
+   &=2t\big(\log(s_z+z)+z s_z\big)-m/2\notag\\
+   &=2\sqrt{tm}-m/2+\frac{m^{3/2}}{12\sqrt t}+\epsilon_m(t),\qquad
+      |\epsilon_m(t)|\le\frac{m^{5/2}}{320t^{3/2}} .\label{eq:action}
+\end{align}
+Indeed the derivative of the bracket in the first line is
+$2\sqrt{1+z^2}$. Integrate from zero using
+$0\le1+y^2/2-\sqrt{1+y^2}\le y^4/8$, obtained by rationalization.
+The first two integrated terms are $2z+z^3/3$ and the remainder
+is bounded by $z^5/20$. At the top of \eqref{eq:cap} the cubic
+correction can have size $U^{2/11}$. We keep it in the phase.
+
+For a fixed pair $(h,k)$ the amplitude in \eqref{eq:exactpair},
+extended by zero off $I_h$ in the variable $x$, is
+\begin{equation}\label{eq:amplitude}
+ a_{hk}(r)=\ind_{x\in I_h}
+        \frac{W_h(x)}{L\sqrt{k(1/x+1/(x+h))}},\qquad x=x_{hk}(r).
+\end{equation}
+Here we substituted \eqref{eq:saddle} in \eqref{eq:derivatives}.
+The point $x_{hk}(r)$ increases with $r$. Its membership in $I_h$
+is an interval condition, and on that interval both $W_h(x)$ and
+the reciprocal square root increase weakly. Also
+\[
+         0\le a_{hk}(r)\ll (Lk)^{-1/2}\asymp(Um)^{-1/4},
+\]
+where the comparison on the support follows from $L^2 k\asymp Uh$.
+Hence the supremum and the total variation, including the two
+possible jumps, are $O((Um)^{-1/4})$. The bound holds through
+$r=3U+1$ by the same estimates with $r\le4U$.
+
+Choose a fixed $K_*\ge1$ large enough for \eqref{eq:cap}, and form
+\begin{align}
+ b_m(r)&=\sum_{\substack{hk=m\\h\in\mathcal H}} a_{hk}(r)e(\theta h-m/2+1/8),\notag\\
+ \Psi_m(r)&=2\sqrt\xi\,\sqrt m\,\sqrt r
+                       +\frac{m^{3/2}}{12\sqrt\xi\,\sqrt r},\notag\\
+ \radSum(r)&=\sum_{m\le K_* U^{5/11}} b_m(r)e(\Psi_m(r)).
+ \label{eq:radpoly}
+\end{align}
+By the divisor bound,
+\begin{equation}\label{eq:coeff}
+ \sup_{r\in\calI_U^+}|b_m(r)|
+   +\sum_{r\in\calI_U^+}|b_m(r+1)-b_m(r)|
+                        \ll U^{o(1)}(Um)^{-1/4}.
+\end{equation}
+By \eqref{eq:action}, replacing the phase in \eqref{eq:exactpair}
+by the one in \eqref{eq:radpoly} costs pointwise at most
+\[
+ \ll U^{-7/4+o(1)}\sum_{m\le K_* U^{5/11}}m^{9/4}
+                       \ll U^{-3/11+o(1)}.
+\]
+Together with \eqref{eq:rowerr}, this shows that
+$\sum_{\calI_U^+}|\calR-\radSum|^4\ll U^{5/11+o(1)}$.
+It remains to estimate $\radSum$ in the fourth power.
+
+\section{The fourth moment of the radical sum}\label{sec:radical}
+
+\subsection{A discrete spacing estimate}
+
+For $M\ge1$ let $\mathcal J_M=[M,2M]\cap\ZZ$. For a quadruple
+$\mathbf m\in\mathcal J_M^4$ write
+\[
+ \Delta_\alpha(\mathbf m)=m_1^\alpha+m_2^\alpha-m_3^\alpha-m_4^\alpha.
+\]
+\begin{lemma}\label{lem:spacing}
+For every $\delta>0$,
+\begin{equation}\label{eq:spacing}
+ \#\{\mathbf m\in\mathcal J_M^4:|\Delta_{1/2}(\mathbf m)|\le\delta\}
+   \ll \log(2M)\left(M^{5/2}+\delta M^{7/2}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $x_m=\sqrt m/(4\sqrt M)$,
+$W(k)=\sum_{m\in\mathcal J_M} e(kx_m)$ and
+\[
+              N=\left\lceil\min\left(M^{3/2},\frac{\sqrt M}{4\delta}
+                             \right)\right\rceil .
+\]
+For a counted tuple and $0\le k<N$, the number
+$k\Delta_{1/2}/(4\sqrt M)$ has modulus at most $1/16$. The sum of
+the $N$ corresponding exponentials has modulus at least $N/2$, by
+taking real parts. Expanding its square and summing over all tuples
+gives the finite Fej\'er identity
+\begin{align*}
+ \sum_{\mathbf m\in\mathcal J_M^4}
+   \left|\sum_{k=0}^{N-1} e\left(\frac{k\Delta_{1/2}(\mathbf m)}
+                                            {4\sqrt M}\right)\right|^2
+   &=\sum_{0\le k,l<N}|W(k-l)|^4\\
+   &\le 2N\sum_{0\le k<N}|W(k)|^4 .
+\end{align*}
+In particular the desired count is $\ll N^{-1}\sum_{0\le k<N}|W(k)|^4$.
+
+At $k=0$ use $W(0)\ll M$. When $1\le k\le M$ the derivative of
+$k\sqrt x/(4\sqrt M)$ lies between $k/(8\sqrt2 M)$ and $k/(8M)$,
+so \eqref{eq:first} gives $W(k)\ll M/k$. These frequencies cost
+$O(M^4)$ in the fourth moment. For $k>M$ the second derivative has
+size $k/M^2$. Thus by \eqref{eq:second}
+\[
+              |W(k)|\ll\sqrt k+M/\sqrt k\ll\sqrt k .
+\]
+The $x_m$ have mutual spacing $\gg1/M$ in an interval of length
+less than $1/4$. Hence \eqref{eq:sep} yields
+\[
+      \sum_{0\le k<N}|W(k)|^2\ll (N+M\log(2M))M .
+\]
+The upper part of the fourth moment is at most a constant times $N$
+times this bound. As $N\le2M^{3/2}$, the entire fourth moment is
+$\ll M^4\log(2M)$. Division by $N$ proves \eqref{eq:spacing}.
+\end{proof}
+
+\subsection{A uniform estimate for the two-term phase}
+
+The derivative of the phase in a fourth moment can vanish even
+when the leading coefficient is nonzero. We prove a bound which
+uses only the size of the correction and can be summed in terms
+of the leading gap alone.
+
+\begin{lemma}\label{lem:phase}
+Let $t=U^{1/22}$ and suppose $|\alpha|\le C t^5$,
+$|\beta|\le C t^{15}$ for a fixed $C\ge1$. On every interval
+$\mathcal J\subset[U/2,3U]$,
+\begin{equation}\label{eq:phase}
+ \left|\sum_{n\in\mathcal J\cap\ZZ}
+         e\big(\alpha\sqrt n+\beta/\sqrt n\big)\right|
+       \ll_C\frac{t^{22}}{1+|\alpha|t^9}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For bounded $t$ or $|\alpha|t^9\le1$ use the number of terms.
+By conjugation assume $\alpha>0$. For
+$\phi(x)=\alpha\sqrt x+\beta/\sqrt x$ one has
+\[
+       \phi'(x)=\frac{\alpha x-\beta}{2x^{3/2}},\qquad
+       \phi''(x)=\frac{3\beta-\alpha x}{4x^{5/2}} .
+\]
+On our interval $|\phi'|\ll_C t^{-6}+t^{-18}<1/2$ for large $t$.
+Cut out the central portion $|\alpha x-\beta|\le\alpha t^{20}$.
+It contains $O(t^{20})$ integers. If it is nonempty, then
+$\alpha(t^{22}/2-t^{20})\le|\beta|\ll_C t^{15}$, so
+$\alpha\ll_C t^{-7}$. Consequently its contribution is
+$O_C(t^{13}/\alpha)$. On both remaining portions,
+$|\phi'|\gg\alpha t^{-13}$. Split further at $\alpha x=3\beta$
+if necessary for monotonicity. The first derivative estimate
+\eqref{eq:first} gives $O_C(t^{13}/\alpha)$ in total. This is
+\eqref{eq:phase}.
+\end{proof}
+
+\subsection{Expansion of the fourth power}
+
+Fix $1\le M\le K_* U^{5/11}$. Consider coefficients $z_m(n)$ with
+supremum and total variation at most $B_0$ on $\calI_U^+$ for each
+$m\in\mathcal J_M$. We claim
+\begin{equation}\label{eq:radfour}
+ \sum_{n\in\calI_U^+}
+     \left|\sum_{m\in\mathcal J_M}z_m(n)e(\Psi_m(n))\right|^4
+        \ll U^{8/11+o(1)}(UM)B_0^4 .
+\end{equation}
+For a quadruple, the product $z_{m_1}z_{m_2}\overline{z_{m_3}z_{m_4}}$
+has supremum at most $B_0^4$ and variation at most $4B_0^4$ by
+telescoping one factor at a time. The phase after expansion is
+$\alpha\sqrt n+\beta/\sqrt n$ with
+\[
+       \alpha=2\sqrt\xi\,\Delta_{1/2}(\mathbf m),\qquad
+       \beta=\frac{\Delta_{3/2}(\mathbf m)}{12\sqrt\xi}.
+\]
+The bounds of Lemma~\ref{lem:phase} follow from $M\le K_* t^{10}$.
+Partial summation and \eqref{eq:phase} bound the left side of
+\eqref{eq:radfour} by
+\begin{equation}\label{eq:decay}
+        \ll U B_0^4
+          \sum_{\mathbf m\in\mathcal J_M^4}
+                 \frac1{1+t^9|\Delta_{1/2}(\mathbf m)|}.
+\end{equation}
+Order the absolute gaps with repetitions as $d_1\le\cdots\le d_N$.
+For each $j$, use \eqref{eq:spacing} at the positive radius
+$d_j+t^{-9}$. This treats exact coincidences as well. We obtain
+\[
+ \frac{j}{1+t^9 d_j}\ll
+      \log(2M)\left(M^{5/2}+M^{7/2}t^{-9}\right).
+\]
+Division by $j$ and summation cost only another factor $O(\log(2M))$
+since $N\ll M^4$. Thus after division by $UMB_0^4$ the bound in
+\eqref{eq:decay} is
+\[
+  \ll \log^2(2M)\big(M^{3/2}+M^{5/2}U^{-9/22}\big)
+  \ll U^{o(1)}\big(U^{15/22}+U^{16/22}\big).
+\]
+This proves \eqref{eq:radfour} for $B_0>0$, and the zero case is
+immediate.
+
+\begin{proof}[Proof of Lemma~\ref{lem:eighth}]
+Partition the indices of \eqref{eq:radpoly} into disjoint dyadic
+intervals $M\le m<2M$ with $M=1,2,4,\ldots$. In \eqref{eq:radfour}
+set unused coefficients, including any extra endpoint, to zero.
+By \eqref{eq:coeff} we may take $B_0=U^{o(1)}(UM)^{-1/4}$.
+Thus each interval contributes $O(U^{8/11+o(1)})$ to the fourth
+moment of its own sum. The triangle inequality for the fourth norm
+over $O(\log(2U))$ intervals gives
+$\sum_{\calI_U^+}|\radSum|^4\ll U^{8/11+o(1)}$. The error at the
+end of Section~\ref{sec:pulses} gives \eqref{eq:locfour}. Substituting
+in \eqref{eq:bootstrap} proves \eqref{eq:eighth}.
+\end{proof}
+This closes the proof of (F) and (G), and thus the estimate
+\eqref{eq:bigbox} for every large box.
+
+\section{Assembly and the two limits}\label{sec:finish}
+
+\begin{proof}[Proof of Proposition~\ref{prop:local}]
+On every small box subtract its contribution to $Z_{\calC}$ from
+$Z_{B,D}^*$. Equation~\eqref{eq:restsmall} bounds the energy of the
+remainder by $O(SJ^{-1/100000})$. For every other box
+\eqref{eq:bigbox} gives the same bound directly. The number of boxes
+is $(n+1)^2$ with $n\ll\log(2J)$ by the choice of $N$ and
+$T\le J^{16/9}$. Thus by \eqref{eq:grid}, the triangle inequality,
+and \eqref{eq:cutcost},
+\begin{equation}\label{eq:remainder}
+ \begin{aligned}
+ \calE_T(\Delta_HE-Z_{\calC})
+       &\ll (n+1)^4 S J^{-1/100000}+(HT^{-1/3})^2\\
+       &\ll S J^{-1/200000}.
+ \end{aligned}
+\end{equation}
+For every $T\le Y\le\sqrt2\,T$, \eqref{eq:smallmoment} and
+\eqref{eq:coretail} imply
+\begin{align*}
+ \frac1T\int_T^Y Z_{\calC}(t)\,dt&\ll\sqrt S J^{-1/200000},\\
+ \frac1T\int_T^Y Z_{\calC}(t)^2\,dt
+       &=\frac{Y-T}T\Disc(H)+O(SJ^{-1/200000}).
+\end{align*}
+The last expression is $O(S)$ by \eqref{eq:diag}. The second moment
+of $\Delta_HE-Z_{\calC}$ on this prefix, in the same normalization,
+is at most \eqref{eq:remainder}. For its first moment apply
+Cauchy--Schwarz against one. For the second moment comparison use
+$|x^2-y^2|\le2|y||x-y|+|x-y|^2$ with $y=Z_{\calC}$ and apply
+Cauchy--Schwarz to the product. Dividing the two resulting errors
+by $\sqrt S$ and $S$ respectively proves \eqref{eq:local}.
+\end{proof}
+
+\subsection{Fixed weights of bounded variation}
+
+All the integrals in the theorems exist. On bounded height intervals
+the count is a bounded measurable step function, and the other terms
+are continuous for positive heights. Every real BV weight on $[a,b]$
+is bounded and measurable. The powers of $u$ used below are bounded
+there because $a>0$.
+
+For an integrable real function $g$ on $[a,b]$ write
+$\mathcal A(g)=\sup_{a\le y\le b}|\int_a^y g(u)\,du|$. Then
+\begin{equation}\label{eq:bv}
+                  \left|\int_a^b w(u)g(u)\,du\right|\ll_w\mathcal A(g).
+\end{equation}
+For a nonnegative decreasing weight $p$, integrate the indicator of
+$p(u)>v$ over $0\le v\le p(a)$. Its support in $u$ is an initial
+interval up to the possible inclusion of an endpoint. Fubini gives
+the bound $p(a)\mathcal A(g)$. For general $w$ let
+$V(x)=\Var_{[a,x]}w$. The functions $(V\pm w)/2$ are nondecreasing.
+Subtract each from a common upper bound to express $w$ as a difference
+of two nonnegative decreasing functions. This proves \eqref{eq:bv}
+also for weights with jumps.
+
+\begin{proof}[Proof of Theorem~\ref{th:solution}]
+For each fixed $\alpha>0$ the hypotheses imply that eventually
+$1\le H\le(\alpha T)^{7/16}$, since $T^{-\varepsilon}\to0$.
+Equivalently the upper bound gives $H^9\le(\alpha T/H)^7$.
+Also $\alpha T/H\to\infty$. Set
+\[
+        X_{T,H}(u)=\Delta_HE(Tu)/\sqrt S .
+\]
+Apply \eqref{eq:local} at height $\alpha T$, with upper endpoint
+$yT$. After $t=Tu$, uniformly for $\alpha\le y\le\sqrt2\,\alpha$,
+\begin{align*}
+ \left|\int_\alpha^y X_{T,H}(u)\,du\right|
+    &\ll \alpha(\alpha T/H)^{-1/400000},\\
+ \left|\int_\alpha^y (X_{T,H}(u)^2-V_3)\,du\right|
+    &\ll \alpha(\alpha T/H)^{-1/400000}
+            +(y-\alpha)\left|\Disc(H)/S-V_3\right|.
+\end{align*}
+The last term tends to zero by $H\to\infty$ and \eqref{eq:diag}.
+Cover $[a,b]$ by successive intervals starting at $a$ with ratio
+$\sqrt2$, shortening the last one. Every prefix consists of finitely
+many full pieces and at most one partial piece. The number of pieces
+depends only on $a,b$. Hence $\mathcal A(X_{T,H})$ and
+$\mathcal A(X_{T,H}^2-V_3)$ both tend to zero. Applying \eqref{eq:bv}
+gives \eqref{eq:solution}. Positivity was proved in
+Section~\ref{sec:diag}.
+\end{proof}
+
+\subsection{The increment of the secondary term}
+
+\begin{proof}[Proof of Theorem~\ref{th:critical}]
+The ratio $H/T^{2/5}$ is bounded and $H\to\infty$. Since
+$2/5<7/16-1/100$, Theorem~\ref{th:solution} applies with
+$\varepsilon=1/100$. Write
+\begin{align*}
+ \frac{N_H(Tu)-K_3H}{\sqrt S}&=X_{T,H}(u)+D_{T,H}(u),\\
+ D_{T,H}(u)&=C_4\frac{(Tu+H)^{3/4}-(Tu)^{3/4}}{H^{3/8}}.
+\end{align*}
+By the mean value theorem, for some $0\le\theta_u\le1$,
+\begin{align*}
+ D_{T,H}(u)&=\frac34 C_4
+       \left(\frac H{T^{2/5}}\right)^{5/8}
+             (u+\theta_u H/T)^{-1/4}\\
+      &\longrightarrow D_v(u):=\frac34 C_4 v^{5/8}u^{-1/4}
+\end{align*}
+uniformly on $[a,b]$, since $H/T\to0$ and $a>0$. By
+\eqref{eq:solution} with unit weight, $\int_a^b X_{T,H}^2=O(1)$.
+Thus
+\begin{align*}
+ &\left|\int_a^b w X_{T,H}(D_{T,H}-D_v)\,du\right|\\
+ &\qquad\le\|w\|_\infty\|D_{T,H}-D_v\|_\infty
+          \left((b-a)\int_a^b X_{T,H}^2\,du\right)^{1/2}=o(1).
+\end{align*}
+The fixed product $wD_v$ has bounded variation, since $D_v$ is
+continuously differentiable on $[a,b]$. The mean assertion in
+\eqref{eq:solution} therefore gives $\int_a^b wD_vX_{T,H}\,du=o(1)$.
+The squared deterministic term converges uniformly to
+$(9/16)C_4^2v^{5/4}u^{-1/2}$. Expanding the square now gives
+\eqref{eq:critical}, including $v=0$.
+\end{proof}
+
+\section*{Formal statements and reproducibility}
+
+The companion source uses Lean 4.36.0 and Mathlib. The declarations
+\lean{Chan.Cubic.solution} and \lean{Chan.Cubic.critical} in
+\lean{CubicSolution.lean} correspond to \eqref{eq:solution} and
+\eqref{eq:critical}. They quantify over a filter on an index type and
+two real functions $T,H$ tending to infinity along it. The weight
+has bounded variation on $[a,b]$, and the integrals use $(a,b]$.
+The counting predicate requires $p^3\mid n$ for every prime $p\mid n$.
+The constants use the real parts of the indicated zeta values.
+Natural number sums extend to zero with zero contribution there.
+
+Within \lean{Chan.Cubic}, \lean{constants} establishes convergence
+and the signs $K_3,A_3,V_3>0$ and $C_4<0$. The declaration
+\lean{integrability} gives integrability of the weighted expressions.
+For the analytic estimates one can compare \lean{finite_moments}
+with Proposition~\ref{prop:FG}, \lean{mixed_point} with
+\eqref{eq:point}, and \lean{local_law} with \eqref{eq:local}.
+The source repository is
+\href{https://github.com/xiao-qiu-qiu/cubefull-variance-lean}{\texttt{cubefull-variance-lean}}
+on GitHub.
+
+\section*{Contributions}
+
+Humans organized and coordinated the research. The mathematical
+arguments, Lean formalization and bilingual drafts were developed
+primarily by AI systems.
+
+\begin{thebibliography}{9}
+
+\bibitem{ChanI}
+T.~H. Chan,
+Variance of squarefull numbers in short intervals,
+\href{https://arxiv.org/abs/2205.12108v2}{arXiv:2205.12108v2} (2023).
+\href{https://doi.org/10.1215/00192082-10972707}{doi:10.1215/00192082-10972707}.
+
+\bibitem{ChanII}
+T.~H. Chan,
+Variance of squarefull numbers in short intervals II,
+\href{https://arxiv.org/abs/2311.13463v1}{arXiv:2311.13463v1} (2023).
+\href{https://doi.org/10.1307/mmj/20236481}{doi:10.1307/mmj/20236481}.
+
+\bibitem{Liu}
+H.-Q. Liu,
+The number of cubefull numbers in an interval (supplement),
+\emph{Funct. Approx. Comment. Math.} \textbf{43} (2010), 105--107.
+\href{https://doi.org/10.7169/facm/1291903391}{doi:10.7169/facm/1291903391}.
+
+\bibitem{Shiu}
+P. Shiu,
+Cube-full numbers in short intervals,
+\emph{Math. Proc. Cambridge Philos. Soc.} \textbf{112} (1992), 1--5.
+\href{https://doi.org/10.1017/S0305004100070705}{doi:10.1017/S0305004100070705}.
+
+\end{thebibliography}
+\end{document}

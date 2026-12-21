@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.pdf binary
+*.log -text whitespace=cr-at-eol
+*.sha256 -text whitespace=cr-at-eol
+*.patch -text

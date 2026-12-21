@@ -1,0 +1,8 @@
+SHA-256 c811df578416508198a070de6f0e78573db2ef9692419945eb98581418b7d76e
+466203364 bytes, 47648 theorem entries
+Targets Chan.Cubic.solution, Chan.Cubic.critical, Chan.Cubic.constants, Chan.Cubic.integrability
+Proof dependencies Chan.Cubic.joint_law, Chan.Cubic.critical_law, Chan.Cubic.weighted_variance, Chan.Cubic.weighted_mean, Chan.Cubic.local_law, Chan.Cubic.diagonal_limit, Chan.Cubic.core_tail, Chan.Cubic.small_second, Chan.Cubic.cross_bound, Chan.Cubic.cut_bound, Chan.Cubic.large_energy, Chan.Cubic.moving_spectral, Chan.Cubic.finite_moments, Chan.Cubic.all_moments, Chan.Cubic.gram_clip, Chan.Cubic.short_eighth_of_local, Chan.Cubic.local_fourth_of_radical, Chan.Cubic.radical_fourth, Chan.Cubic.root_action, Chan.Cubic.shift_limit, Chan.Cubic.drift_uniform, Chan.Cubic.count_diff
+Axioms Classical.choice, Quot.sound, propext
+Empty working directory, LEAN_PATH unset, leanchecker --from-export
+Lean default kernel accepts the solution
+leanchecker exit 0

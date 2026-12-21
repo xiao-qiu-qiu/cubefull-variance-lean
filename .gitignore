@@ -1,0 +1,12 @@
+build/
+.lake/
+*.olean*
+*.ilean
+*.jsonl
+*.zip
+*.pyc
+__pycache__/
+*.aux
+*.out
+*.toc
+*.synctex.gz
